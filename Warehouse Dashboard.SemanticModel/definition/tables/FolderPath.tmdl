@@ -1,0 +1,25 @@
+table FolderPath
+	lineageTag: 47f114f8-3732-4ae2-b077-dc2a6a096421
+
+	column FolderPath
+		dataType: string
+		lineageTag: 9d381233-e809-4a17-bed0-d9baf76fce65
+		summarizeBy: none
+		sourceColumn: FolderPath
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FolderPath = m
+		mode: import
+		source =
+				let
+				    FolderPath = parFolderPath
+				in
+				    FolderPath
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+
+	annotation DiscourageImplicitMeasures = true
+

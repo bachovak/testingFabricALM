@@ -1,0 +1,536 @@
+table _Measures
+	lineageTag: b8e88805-af23-4e2c-b2dc-e31680a0ed24
+
+	measure 'Total Revenue' = SUM( Fact_Revenue[Revenue] )
+		displayFolder: Revenue
+		lineageTag: 8c4cb647-f005-4f92-adf9-def699d26173
+
+	measure 'Total Revenue PY' = CALCULATE([Total Revenue], SAMEPERIODLASTYEAR( Dim_Date[Date] ))
+		displayFolder: Revenue
+		lineageTag: 3513f13a-9ba3-4757-bdf8-8cb8994ae4dc
+
+	measure 'Revenue Growth %' = DIVIDE([Total Revenue] - [Total Revenue PY], [Total Revenue PY], 0)
+		displayFolder: Revenue
+		lineageTag: 37e3ffdd-386b-4621-be7f-cdbed35c299a
+
+	measure 'Revenue YTD' = CALCULATE([Total Revenue], DATESYTD( Dim_Date[Date] ))
+		displayFolder: Revenue
+		lineageTag: bdb2aaff-5f70-4440-9da8-3fb94ccafbf8
+
+	measure 'Revenue YTD PY' = CALCULATE([Total Revenue], DATESYTD( SAMEPERIODLASTYEAR( Dim_Date[Date] ) ))
+		displayFolder: Revenue
+		lineageTag: ee17f5e4-a8b6-45f1-bb32-a7fd171cd047
+
+	measure 'Revenue YTD vs PY' = [Revenue YTD] - [Revenue YTD PY]
+		displayFolder: Revenue
+		lineageTag: 25100895-67e9-4b61-b0b2-edf7dab03275
+
+	measure 'Revenue 3M Rolling' = CALCULATE([Total Revenue], DATESINPERIOD( Dim_Date[Date], LASTDATE( Dim_Date[Date] ), -3, MONTH ))
+		displayFolder: Revenue
+		lineageTag: efc4fd44-df26-4de3-80e6-0452a9a3cba4
+
+	measure 'Revenue per Pallet' = DIVIDE( [Total Revenue], [Total Pallets Moved], 0 )
+		displayFolder: Revenue
+		lineageTag: c151da0f-55c9-46f7-9ab9-08343e96318f
+
+	measure 'Total Cost (Revenue Fact)' = SUM( Fact_Revenue[Cost] )
+		displayFolder: Cost
+		lineageTag: 1508c71f-53ae-422a-b945-547d27cb992a
+
+	measure 'Total Cost (Cost Fact)' = SUM( Fact_Costs[CostAmount] )
+		displayFolder: Cost
+		lineageTag: 32711db5-26aa-4450-9e12-4d29b00848a2
+
+	measure 'Total Cost PY' = CALCULATE([Total Cost (Revenue Fact)], SAMEPERIODLASTYEAR( Dim_Date[Date] ))
+		displayFolder: Cost
+		lineageTag: ffad079b-fe3d-49cb-a815-c64f61967ebb
+
+	measure 'Cost Growth %' = DIVIDE([Total Cost (Revenue Fact)] - [Total Cost PY], [Total Cost PY], 0)
+		displayFolder: Cost
+		lineageTag: 4af04313-1e2f-4f3f-a83f-f5abc3fccc2a
+
+	measure 'Cost YTD' = CALCULATE([Total Cost (Revenue Fact)], DATESYTD( Dim_Date[Date] ))
+		displayFolder: Cost
+		lineageTag: 2e26260b-aad0-4b29-bcc2-f341e3727e1e
+
+	measure 'Cost per Pallet' = DIVIDE( [Total Cost (Revenue Fact)], [Total Pallets Moved], 0 )
+		displayFolder: Cost
+		lineageTag: 08928f84-785b-4fcc-a6a6-e1d84e8fa5fd
+
+	measure 'Cost per Pallet PY' = CALCULATE([Cost per Pallet], SAMEPERIODLASTYEAR( Dim_Date[Date] ))
+		displayFolder: Cost
+		lineageTag: 8233aa45-0a2e-4b68-943c-e1961559ce74
+
+	measure 'Cost per Pallet vs PY' = [Cost per Pallet] - [Cost per Pallet PY]
+		displayFolder: Cost
+		lineageTag: eb77b963-0e32-4341-9060-d3c0b44f9217
+
+	measure 'Gross Profit' = SUM( Fact_Revenue[GrossProfit] )
+		displayFolder: Gross Profit & Margin
+		lineageTag: 89bc9556-1243-40d9-956a-cbe3aa82b0ca
+
+	measure 'Gross Profit PY' = CALCULATE([Gross Profit], SAMEPERIODLASTYEAR( Dim_Date[Date] ))
+		displayFolder: Gross Profit & Margin
+		lineageTag: d17b5355-29c1-40af-833e-f6a376de719e
+
+	measure 'Gross Margin %' = DIVIDE( [Gross Profit], [Total Revenue], 0 )
+		displayFolder: Gross Profit & Margin
+		lineageTag: 0d6d9c69-c46a-4993-ae8d-0a33019f9a49
+
+	measure 'Gross Margin % PY' = CALCULATE([Gross Margin %], SAMEPERIODLASTYEAR( Dim_Date[Date] ))
+		displayFolder: Gross Profit & Margin
+		lineageTag: 623a6528-0e88-48d7-bb31-78893eaa1d8a
+
+	measure 'Gross Margin % vs PY (pp)' = [Gross Margin %] - [Gross Margin % PY]
+		displayFolder: Gross Profit & Margin
+		lineageTag: a42a313d-f7d9-4a17-9c44-0b7cbac1652c
+
+	measure 'Gross Margin % YTD' = DIVIDE(CALCULATE([Gross Profit], DATESYTD( Dim_Date[Date] )), CALCULATE([Total Revenue], DATESYTD( Dim_Date[Date] )), 0)
+		displayFolder: Gross Profit & Margin
+		lineageTag: d29ba34b-e08f-4df2-ad13-b722cdb61913
+
+	measure 'Margin Target' = 0.27
+		displayFolder: Gross Profit & Margin
+		lineageTag: 8a5458ef-584e-44cc-b276-a85a27f72a62
+
+	measure 'Margin vs Target (pp)' = [Gross Margin %] - [Margin Target]
+		displayFolder: Gross Profit & Margin
+		lineageTag: 7057a6a4-f26e-4573-8cd6-aa56d81986be
+
+	measure 'Total Pallets Moved' = SUM( Fact_Revenue[PalletsMoved] )
+		displayFolder: Volume
+		lineageTag: 80d6d171-d357-4468-96f0-04f94aed8672
+
+	measure 'Total Pallets Moved PY' = CALCULATE([Total Pallets Moved], SAMEPERIODLASTYEAR( Dim_Date[Date] ))
+		displayFolder: Volume
+		lineageTag: 41618ac4-5e96-491d-b1bc-ffa3e0330423
+
+	measure 'Pallet Volume Growth %' = DIVIDE([Total Pallets Moved] - [Total Pallets Moved PY], [Total Pallets Moved PY], 0)
+		displayFolder: Volume
+		lineageTag: f3b20e1f-3843-4db2-bfee-9b2b14e17f5b
+
+	measure 'Total Transactions' = COUNTROWS( Fact_Revenue )
+		displayFolder: Volume
+		lineageTag: 060cf357-aae6-44cb-81c8-b4128b1ecc8d
+
+	measure 'Total SKUs' = SUM( Fact_Inventory[SKUCount] )
+		displayFolder: Inventory
+		lineageTag: 2a282743-21be-4125-8863-8bbab6c71ca5
+
+	measure 'Total SKUs PY' = CALCULATE([Total SKUs], SAMEPERIODLASTYEAR( Dim_Date[Date] ))
+		displayFolder: Inventory
+		lineageTag: 548c85ff-5ac8-4adf-b2d6-f34a48157076
+
+	measure 'Avg Warehouse Utilisation %' = AVERAGEX( Fact_Inventory, Fact_Inventory[UtilisationPct] ) / 100
+		displayFolder: Inventory
+		lineageTag: 31d0a807-402f-48d2-b4bc-416119713dc4
+
+	measure 'Avg Warehouse Utilisation % PY' = CALCULATE([Avg Warehouse Utilisation %], SAMEPERIODLASTYEAR( Dim_Date[Date] ))
+		displayFolder: Inventory
+		lineageTag: 9be73c52-56ef-41a4-b6d4-fb7c514f8038
+
+	measure 'Utilisation vs PY (pp)' = ( [Avg Warehouse Utilisation %] - [Avg Warehouse Utilisation % PY] ) * 100
+		displayFolder: Inventory
+		lineageTag: 88861537-9134-41d1-8d67-80da3e128546
+
+	measure 'Avg Days on Hand' = AVERAGEX( Fact_Inventory, Fact_Inventory[DaysOnHand] )
+		displayFolder: Inventory
+		lineageTag: 63a35c69-25c0-49e1-ae7b-2f084d1a2ca4
+
+	measure 'Avg Days on Hand PY' = CALCULATE([Avg Days on Hand], SAMEPERIODLASTYEAR( Dim_Date[Date] ))
+		displayFolder: Inventory
+		lineageTag: 72561b8a-177b-4f0d-97fd-6410755898d5
+
+	measure 'DOH vs Target' = [Avg Days on Hand] - 14
+		displayFolder: Inventory
+		lineageTag: 6eb7a324-80a2-4426-ab20-5f9d3f352fc5
+
+	measure 'Total Stock-Out Events' = SUM( Fact_Inventory[StockOutEvents] )
+		displayFolder: Inventory
+		lineageTag: 62b9da81-8001-4f59-a5cb-50b30f929a98
+
+	measure 'Total Stock-Out Events PY' = CALCULATE([Total Stock-Out Events], SAMEPERIODLASTYEAR( Dim_Date[Date] ))
+		displayFolder: Inventory
+		lineageTag: 6bec17ad-37f9-41bb-83a2-f88403354901
+
+	measure 'Stock-Out Events vs PY' = [Total Stock-Out Events] - [Total Stock-Out Events PY]
+		displayFolder: Inventory
+		lineageTag: 2ebbb7b0-77a7-4a26-9ad4-5d909a806bd0
+
+	measure 'Total Inventory Value' = SUM( Fact_Inventory[InventoryValue] )
+		displayFolder: Inventory
+		lineageTag: 02da5806-c804-4658-a934-c2551a3746e1
+
+	measure 'Total Inventory Value PY' = CALCULATE([Total Inventory Value], SAMEPERIODLASTYEAR( Dim_Date[Date] ))
+		displayFolder: Inventory
+		lineageTag: 9f7df506-12b2-48cb-b22d-ee1b94b5be07
+
+	measure 'Inventory Value Growth %' = DIVIDE([Total Inventory Value] - [Total Inventory Value PY], [Total Inventory Value PY], 0)
+		displayFolder: Inventory
+		lineageTag: a5ec1413-2fd3-4853-a161-5593b4738cfa
+
+	measure 'Total Pallets Stored' = SUM( Fact_Inventory[PalletsStored] )
+		displayFolder: Inventory
+		lineageTag: 81886af0-6fa0-4320-b748-4022a2660f3e
+
+	measure 'Total Site Capacity' = SUM( Fact_Inventory[SiteCapacity] )
+		displayFolder: Inventory
+		lineageTag: b8135ba0-f1ec-4b6a-9313-24f03b269b28
+
+	measure 'Available Capacity' = SUM( Fact_Inventory[AvailableCapacity] )
+		displayFolder: Inventory
+		lineageTag: c5ab8e8e-e720-4319-be10-c61a4e788fc6
+
+	measure 'Inventory Value per Pallet' = DIVIDE( [Total Inventory Value], [Total Pallets Stored], 0 )
+		displayFolder: Inventory
+		lineageTag: 3168b25c-f3d6-4416-a3cc-a4c892421948
+
+	measure 'Labour Cost' = CALCULATE([Total Cost (Cost Fact)], Dim_CostCategory[CategoryName] = "Labour")
+		displayFolder: Cost Breakdown
+		lineageTag: 1939f240-8676-413f-bbc3-8f25cedb76de
+
+	measure 'Facility Cost' = CALCULATE([Total Cost (Cost Fact)], Dim_CostCategory[CategoryName] = "Facility & Utilities")
+		displayFolder: Cost Breakdown
+		lineageTag: a1508ef4-72dc-4c26-8361-052c772463fd
+
+	measure 'Labour Cost %' = DIVIDE( [Labour Cost], [Total Cost (Cost Fact)], 0 )
+		displayFolder: Cost Breakdown
+		lineageTag: 3ab2f6b7-5b73-4e89-8a2d-7bed18f5d79c
+
+	measure 'Revenue 6M Rolling Avg' = VAR _LastDate = LASTDATE( Dim_Date[Date] ) VAR Total6M = CALCULATE([Total Revenue], DATESINPERIOD( Dim_Date[Date], _LastDate, -6, MONTH )) RETURN DIVIDE( Total6M, 6, 0 )
+		displayFolder: Rolling & Forecast
+		lineageTag: 5a2d327b-68b1-4589-b2d5-33d7003ad07b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Margin % 3M Avg' = VAR _LastDate = LASTDATE( Dim_Date[Date] ) RETURN CALCULATE([Gross Margin %], DATESINPERIOD( Dim_Date[Date], _LastDate, -3, MONTH ))
+		displayFolder: Rolling & Forecast
+		lineageTag: 5f43af34-87c9-4e12-9063-7c9be0ae7844
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Utilisation 3M Avg' = VAR _LastDate = LASTDATE( Dim_Date[Date] ) RETURN CALCULATE([Avg Warehouse Utilisation %], DATESINPERIOD( Dim_Date[Date], _LastDate, -3, MONTH ))
+		displayFolder: Rolling & Forecast
+		lineageTag: 37c8f5c5-b169-4309-94d6-41e9b4b53c65
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Title: Period' = FORMAT( MIN( Dim_Date[Date] ), "MMM YYYY" ) & " – " & FORMAT( MAX( Dim_Date[Date] ), "MMM YYYY" )
+		displayFolder: Dynamic Titles
+		lineageTag: 7b09ed84-fd03-4abd-a12b-c749a2a788ff
+
+	measure 'Title: Client' = IF(HASONEVALUE( Dim_Client[ClientName] ), "Client: " & SELECTEDVALUE( Dim_Client[ClientName] ), "All Clients")
+		displayFolder: Dynamic Titles
+		lineageTag: 17e19f9c-fd0a-4bdd-9bdb-61f50566de22
+
+	measure 'Title: Site' = IF(HASONEVALUE( Dim_Site[SiteName] ), SELECTEDVALUE( Dim_Site[SiteName] ), "All Warehouse Sites")
+		displayFolder: Dynamic Titles
+		lineageTag: 389afc2f-1f31-45a1-b6f2-19c21808e965
+
+	measure 'QA Expected: Revenue 2023' = 24775802.01
+		formatString: €#,0
+		displayFolder: QA Validation\Expected Values
+		lineageTag: 8ece434a-7e7e-445b-b704-4288ade95062
+
+	measure 'QA Expected: Cost 2023' = 17973523.02
+		formatString: €#,0
+		displayFolder: QA Validation\Expected Values
+		lineageTag: 0d4e481a-3312-4ffd-a571-959a0549eab0
+
+	measure 'QA Expected: Gross Profit 2023' = 6802278.99
+		formatString: €#,0
+		displayFolder: QA Validation\Expected Values
+		lineageTag: 57ec82db-f997-4ca8-bde9-0ef8efc3ef6a
+
+	measure 'QA Expected: Gross Margin % 2023' = 0.2746
+		formatString: 0.00%
+		displayFolder: QA Validation\Expected Values
+		lineageTag: 92a042ad-6dd0-4d34-bd33-8cb3b935c73d
+
+	measure 'QA Expected: Avg Utilisation % 2023' = 0.7096
+		formatString: 0.00%
+		displayFolder: QA Validation\Expected Values
+		lineageTag: fd9857f7-8740-4a0e-b946-a731cb47be1c
+
+	measure 'QA Expected: Avg DOH 2023' = 23.69
+		formatString: 0.00
+		displayFolder: QA Validation\Expected Values
+		lineageTag: 32b9c5b3-4a07-4856-bff2-4d8c43cf59a2
+
+	measure 'QA Expected: Stock-Outs 2023' = 455
+		formatString: #,0
+		displayFolder: QA Validation\Expected Values
+		lineageTag: 619197ba-fbed-4ea6-8fd9-76621a1213e5
+
+	measure 'QA Expected: Revenue YTD Jun 2023' = 11987529.67
+		formatString: €#,0
+		displayFolder: QA Validation\Expected Values
+		lineageTag: c356f67f-2bbd-4e0d-b5c2-36d682752a0e
+
+	measure 'QA Expected: Revenue YTD Sep 2023' = 18244651.16
+		formatString: €#,0
+		displayFolder: QA Validation\Expected Values
+		lineageTag: 79338e0f-aa32-482c-a178-0fb106badc2a
+
+	measure 'QA Expected: Revenue 2024' = 25223420.41
+		formatString: €#,0
+		displayFolder: QA Validation\Expected Values
+		lineageTag: 127c8dfa-a8f4-45ee-92ae-9c55387b18f8
+
+	measure 'QA Actual: Revenue 2023' =
+			CALCULATE(
+			    [Total Revenue],
+			    ALL( Dim_Date ),
+			    Dim_Date[Year] = 2023
+			)
+		formatString: €#,0
+		displayFolder: QA Validation\Actual Values
+		lineageTag: cdabe927-58f0-4b87-8b47-30519cb65b18
+
+	measure 'QA Actual: Cost 2023' =
+			CALCULATE(
+			    [Total Cost (Revenue Fact)],
+			    ALL( Dim_Date ),
+			    Dim_Date[Year] = 2023
+			)
+		formatString: €#,0
+		displayFolder: QA Validation\Actual Values
+		lineageTag: 0ad6ee5f-a623-4642-9df2-768349d26da1
+
+	measure 'QA Actual: Gross Profit 2023' =
+			CALCULATE(
+			    [Gross Profit],
+			    ALL( Dim_Date ),
+			    Dim_Date[Year] = 2023
+			)
+		formatString: €#,0
+		displayFolder: QA Validation\Actual Values
+		lineageTag: 323e3a2d-3d5b-430a-ad4b-420b5b7b4f8c
+
+	measure 'QA Actual: Gross Margin % 2023' =
+			CALCULATE(
+			    [Gross Margin %],
+			    ALL( Dim_Date ),
+			    Dim_Date[Year] = 2023
+			)
+		formatString: 0.00%
+		displayFolder: QA Validation\Actual Values
+		lineageTag: 88a74f24-052b-4aed-8f46-3f225ec7d062
+
+	measure 'QA Actual: Avg Utilisation % 2023' =
+			CALCULATE(
+			    [Avg Warehouse Utilisation %],
+			    ALL( Dim_Date ),
+			    Dim_Date[Year] = 2023
+			)
+		formatString: 0.00%
+		displayFolder: QA Validation\Actual Values
+		lineageTag: 4ade41ce-1055-480e-b840-a938e07f7375
+
+	measure 'QA Actual: Avg DOH 2023' =
+			CALCULATE(
+			    [Avg Days on Hand],
+			    ALL( Dim_Date ),
+			    Dim_Date[Year] = 2023
+			)
+		formatString: 0.00
+		displayFolder: QA Validation\Actual Values
+		lineageTag: 9b992825-a8da-44ad-b138-25d717581fdd
+
+	measure 'QA Actual: Stock-Outs 2023' =
+			CALCULATE(
+			    [Total Stock-Out Events],
+			    ALL( Dim_Date ),
+			    Dim_Date[Year] = 2023
+			)
+		formatString: #,0
+		displayFolder: QA Validation\Actual Values
+		lineageTag: e92fd3b0-4c99-4336-bdc8-34951446b603
+
+	measure 'QA Actual: Revenue YTD Jun 2023' =
+			CALCULATE(
+			    [Total Revenue],
+			    ALL( Dim_Date ),
+			    Dim_Date[Year] = 2023,
+			    Dim_Date[Month] <= 6
+			)
+		formatString: €#,0
+		displayFolder: QA Validation\Actual Values
+		lineageTag: 4c6be448-55ab-4646-a785-93a8b78d82ed
+
+	measure 'QA Actual: Revenue YTD Sep 2023' =
+			CALCULATE(
+			    [Total Revenue],
+			    ALL( Dim_Date ),
+			    Dim_Date[Year] = 2023,
+			    Dim_Date[Month] <= 9
+			)
+		formatString: €#,0
+		displayFolder: QA Validation\Actual Values
+		lineageTag: 6dbd1dca-295c-4eb1-b2c9-3c9106576cb1
+
+	measure 'QA Actual: Revenue PY (via 2024 context)' =
+			CALCULATE(
+			    [Total Revenue PY],
+			    ALL( Dim_Date ),
+			    Dim_Date[Year] = 2024
+			)
+		formatString: €#,0
+		displayFolder: QA Validation\Actual Values
+		lineageTag: d1bd19f4-3042-49f5-9994-34d9b3e4f931
+
+	measure 'QA Pass: Revenue 2023' = IF( ABS( [QA Actual: Revenue 2023] - [QA Expected: Revenue 2023] ) < 1, 1, 0 )
+		displayFolder: QA Validation\Pass-Fail
+		lineageTag: 376a6f54-0179-465b-b56b-4826bcc2b0f5
+
+	measure 'QA Pass: Cost 2023' = IF( ABS( [QA Actual: Cost 2023] - [QA Expected: Cost 2023] ) < 1, 1, 0 )
+		displayFolder: QA Validation\Pass-Fail
+		lineageTag: daa029dd-d96a-450c-9ede-0915f7897b4b
+
+	measure 'QA Pass: Gross Profit 2023' = IF( ABS( [QA Actual: Gross Profit 2023] - [QA Expected: Gross Profit 2023] ) < 1, 1, 0 )
+		displayFolder: QA Validation\Pass-Fail
+		lineageTag: 3e987edb-80ca-4973-a501-9006eb89a88a
+
+	measure 'QA Pass: Gross Margin % 2023' = IF( ABS( [QA Actual: Gross Margin % 2023] - [QA Expected: Gross Margin % 2023] ) < 0.0001, 1, 0 )
+		displayFolder: QA Validation\Pass-Fail
+		lineageTag: 22e67780-509e-4a07-b583-880c2ae928dd
+
+	measure 'QA Pass: Avg Utilisation % 2023' = IF( ABS( [QA Actual: Avg Utilisation % 2023] - [QA Expected: Avg Utilisation % 2023] ) < 0.0001, 1, 0 )
+		displayFolder: QA Validation\Pass-Fail
+		lineageTag: fa732174-d5d7-4601-bfb9-f4707561a31f
+
+	measure 'QA Pass: Avg DOH 2023' = IF( ABS( [QA Actual: Avg DOH 2023] - [QA Expected: Avg DOH 2023] ) < 0.01, 1, 0 )
+		displayFolder: QA Validation\Pass-Fail
+		lineageTag: b3af7bf1-909f-4d39-9cb0-da3b562f4eaf
+
+	measure 'QA Pass: Stock-Outs 2023' = IF( ABS( [QA Actual: Stock-Outs 2023] - [QA Expected: Stock-Outs 2023] ) < 1, 1, 0 )
+		displayFolder: QA Validation\Pass-Fail
+		lineageTag: 72a1615e-7d2c-4089-964e-83fd357905e7
+
+	measure 'QA Pass: Revenue YTD Jun 2023' = IF( ABS( [QA Actual: Revenue YTD Jun 2023] - [QA Expected: Revenue YTD Jun 2023] ) < 1, 1, 0 )
+		displayFolder: QA Validation\Pass-Fail
+		lineageTag: 4e383174-e4df-47f2-a648-d7427c752081
+
+	measure 'QA Pass: Revenue YTD Sep 2023' = IF( ABS( [QA Actual: Revenue YTD Sep 2023] - [QA Expected: Revenue YTD Sep 2023] ) < 1, 1, 0 )
+		displayFolder: QA Validation\Pass-Fail
+		lineageTag: 0a1a654d-cfc8-4bfe-8d6c-27c8ce82e37a
+
+	measure 'QA Pass: Revenue PY' = IF( ABS( [QA Actual: Revenue PY (via 2024 context)] - [QA Expected: Revenue 2023] ) < 1, 1, 0 )
+		displayFolder: QA Validation\Pass-Fail
+		lineageTag: bd8415f9-277a-4aec-a15d-acb05707097d
+
+	measure 'QA Total Checks' = 10
+		formatString: #,0
+		displayFolder: QA Validation\Summary
+		lineageTag: daf8fb2d-6026-4251-8839-37aaa02b823c
+
+	measure 'QA Checks Passed' =
+			[QA Pass: Revenue 2023]
+			+ [QA Pass: Cost 2023]
+			+ [QA Pass: Gross Profit 2023]
+			+ [QA Pass: Gross Margin % 2023]
+			+ [QA Pass: Avg Utilisation % 2023]
+			+ [QA Pass: Avg DOH 2023]
+			+ [QA Pass: Stock-Outs 2023]
+			+ [QA Pass: Revenue YTD Jun 2023]
+			+ [QA Pass: Revenue YTD Sep 2023]
+			+ [QA Pass: Revenue PY]
+		formatString: #,0
+		displayFolder: QA Validation\Summary
+		lineageTag: 0e4c42f4-8fba-4bb5-871e-56a4e762f5df
+
+	measure 'QA Checks Failed' = [QA Total Checks] - [QA Checks Passed]
+		formatString: #,0
+		displayFolder: QA Validation\Summary
+		lineageTag: 4c4c8fd9-992f-417f-bab9-d3b01b8bbd4a
+
+	measure 'QA Score %' = DIVIDE( [QA Checks Passed], [QA Total Checks], 0 )
+		formatString: 0%
+		displayFolder: QA Validation\Summary
+		lineageTag: c2560be1-d5c9-40df-9f2c-3070a6f7bfe0
+
+	measure 'QA Status Label' =
+			IF(
+			    [QA Checks Failed] = 0,
+			    "ALL CHECKS PASSED",
+			    FORMAT( [QA Checks Failed], "#,0" ) & " CHECK(S) FAILED — review highlighted rows"
+			)
+		displayFolder: QA Validation\Summary
+		lineageTag: a320c8b9-b748-4162-8925-d2650d22085e
+
+	measure 'QA Matrix: Expected' =
+			SWITCH(
+			    SELECTEDVALUE( QA_Checks[CheckID] ),
+			    1,  [QA Expected: Revenue 2023],
+			    2,  [QA Expected: Cost 2023],
+			    3,  [QA Expected: Gross Profit 2023],
+			    4,  [QA Expected: Gross Margin % 2023],
+			    5,  [QA Expected: Avg Utilisation % 2023],
+			    6,  [QA Expected: Avg DOH 2023],
+			    7,  [QA Expected: Stock-Outs 2023],
+			    8,  [QA Expected: Revenue YTD Jun 2023],
+			    9,  [QA Expected: Revenue YTD Sep 2023],
+			    10, [QA Expected: Revenue 2023],
+			    BLANK()
+			)
+		displayFolder: QA Validation\Matrix
+		lineageTag: 3b455f67-cfb2-4531-b6c3-02011229fc57
+
+	measure 'QA Matrix: Actual' =
+			SWITCH(
+			    SELECTEDVALUE( QA_Checks[CheckID] ),
+			    1,  [QA Actual: Revenue 2023],
+			    2,  [QA Actual: Cost 2023],
+			    3,  [QA Actual: Gross Profit 2023],
+			    4,  [QA Actual: Gross Margin % 2023],
+			    5,  [QA Actual: Avg Utilisation % 2023],
+			    6,  [QA Actual: Avg DOH 2023],
+			    7,  [QA Actual: Stock-Outs 2023],
+			    8,  [QA Actual: Revenue YTD Jun 2023],
+			    9,  [QA Actual: Revenue YTD Sep 2023],
+			    10, [QA Actual: Revenue PY (via 2024 context)],
+			    BLANK()
+			)
+		displayFolder: QA Validation\Matrix
+		lineageTag: d0915375-8233-4c30-8bd9-72ac524b876f
+
+	measure 'QA Matrix: Variance' = [QA Matrix: Actual] - [QA Matrix: Expected]
+		displayFolder: QA Validation\Matrix
+		lineageTag: afde17d6-78a9-493c-a832-daf10c5067c0
+
+	measure 'QA Matrix: Result' =
+			SWITCH(
+			    SELECTEDVALUE( QA_Checks[CheckID] ),
+			    1,  IF( [QA Pass: Revenue 2023]        = 1, "PASS", "FAIL" ),
+			    2,  IF( [QA Pass: Cost 2023]            = 1, "PASS", "FAIL" ),
+			    3,  IF( [QA Pass: Gross Profit 2023]    = 1, "PASS", "FAIL" ),
+			    4,  IF( [QA Pass: Gross Margin % 2023]  = 1, "PASS", "FAIL" ),
+			    5,  IF( [QA Pass: Avg Utilisation % 2023] = 1, "PASS", "FAIL" ),
+			    6,  IF( [QA Pass: Avg DOH 2023]         = 1, "PASS", "FAIL" ),
+			    7,  IF( [QA Pass: Stock-Outs 2023]      = 1, "PASS", "FAIL" ),
+			    8,  IF( [QA Pass: Revenue YTD Jun 2023] = 1, "PASS", "FAIL" ),
+			    9,  IF( [QA Pass: Revenue YTD Sep 2023] = 1, "PASS", "FAIL" ),
+			    10, IF( [QA Pass: Revenue PY]           = 1, "PASS", "FAIL" ),
+			    BLANK()
+			)
+		displayFolder: QA Validation\Matrix
+		lineageTag: 33c2b167-e278-4685-b36f-e1a2985ef623
+
+	column x
+		isHidden
+		formatString: 0
+		lineageTag: 9a5129c5-d6e9-4105-82b0-8db440b24261
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [x]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = calculated
+		mode: import
+		source = ROW("x", 1)
+
+	annotation PBI_Id = 5f22c297059b48cc8fdceeff6e79eff6
+
+	annotation DiscourageImplicitMeasures = true
+

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "67d52203ffafd30a2393",
+  "position": {
+    "x": 0,
+    "y": 0,
+    "z": 1,
+    "height": 720.62349819260749,
+    "width": 1280.3476880001672,
+    "tabOrder": 1
+  },
+  "visual": {
+    "visualType": "htmlRendererB92E24D6E64AB7259BEBEB88DEE2A945",
+    "query": {
+      "queryState": {
+        "htmlContent": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "QA_HTML"
+                    }
+                  },
+                  "Property": "html_content"
+                }
+              },
+              "queryRef": "QA_HTML.html_content",
+              "nativeQueryRef": "html_content"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

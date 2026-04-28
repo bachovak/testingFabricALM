@@ -1,0 +1,29 @@
+{
+  "version": "1.0.0.0",
+  "author": {
+    "name": "YOUR NAME",
+    "email": "YOUR EMAIL"
+  },
+  "resources": [
+    {
+      "resourceId": "rId0",
+      "sourceType": 5,
+      "file": "resources/htmlRendererB92E24D6E64AB7259BEBEB88DEE2A945.pbiviz.json"
+    }
+  ],
+  "visual": {
+    "guid": "htmlRendererB92E24D6E64AB7259BEBEB88DEE2A945",
+    "name": "htmlRenderer",
+    "displayName": "HTML Renderer",
+    "version": "1.0.0.0",
+    "description": "Renders a DAX measure or column containing HTML markup directly inside the Power BI report canvas. Ideal for documentation panels, reference pages, and richly formatted content.",
+    "supportUrl": "https://github.com/YOUR_USERNAME/html-renderer-pbiviz/issues",
+    "gitHubUrl": "https://github.com/YOUR_USERNAME/html-renderer-pbiviz",
+    "visualClassName": "Visual"
+  },
+  "metadata": {
+    "pbivizjson": {
+      "resourceId": "rId0"
+    }
+  }
+}

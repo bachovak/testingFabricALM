@@ -1,0 +1,108 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.2.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "CY26SU02",
+      "reportVersionAtImport": {
+        "visual": "2.6.0",
+        "report": "3.1.0",
+        "page": "2.3.0"
+      },
+      "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "WarehouseIQ___DHL_Supply_Chain8081323217070329.json",
+      "reportVersionAtImport": {
+        "visual": "2.7.0",
+        "report": "3.2.0",
+        "page": "2.3.1"
+      },
+      "type": "RegisteredResources"
+    }
+  },
+  "objects": {
+    "section": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "publicCustomVisuals": [
+    "htmlContent443BE3AD55E043BF878BED274D3A6865",
+    "htmlViewerA9520C4C697347CDB4EA10E418B1A6E7"
+  ],
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "CY26SU02",
+          "path": "BaseThemes/CY26SU02.json",
+          "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "BG_WarehouseIQ_Page1_CostReven14546109921109207.png",
+          "path": "BG_WarehouseIQ_Page1_CostReven14546109921109207.png",
+          "type": "Image"
+        },
+        {
+          "name": "BG_WarehouseIQ_Page2_Inventory5607252603549329.png",
+          "path": "BG_WarehouseIQ_Page2_Inventory5607252603549329.png",
+          "type": "Image"
+        },
+        {
+          "name": "WarehouseIQ___DHL_Supply_Chain8081323217070329.json",
+          "path": "WarehouseIQ___DHL_Supply_Chain8081323217070329.json",
+          "type": "CustomTheme"
+        }
+      ]
+    },
+    {
+      "name": "htmlRendererB92E24D6E64AB7259BEBEB88DEE2A945",
+      "type": "CustomVisual",
+      "items": [
+        {
+          "name": "htmlRendererB92E24D6E64AB7259BEBEB88DEE2A945.pbiviz.json",
+          "path": "htmlRendererB92E24D6E64AB7259BEBEB88DEE2A945.pbiviz.json",
+          "type": "CustomVisualMetadata"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "AllowSummarized",
+    "defaultDrillFilterOtherVisuals": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": true,
+    "useDefaultAggregateDisplayName": true
+  }
+}

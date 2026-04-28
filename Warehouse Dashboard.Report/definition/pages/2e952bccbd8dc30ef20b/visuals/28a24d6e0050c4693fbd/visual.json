@@ -1,0 +1,108 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "28a24d6e0050c4693fbd",
+  "position": {
+    "x": 0,
+    "y": 309.81675337971961,
+    "z": 1000,
+    "height": 410.80674481288787,
+    "width": 1001.3414404814142,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "QA_Checks"
+                    }
+                  },
+                  "Property": "CheckName"
+                }
+              },
+              "queryRef": "QA_Checks.CheckName",
+              "nativeQueryRef": "CheckName"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "QA_Checks"
+                    }
+                  },
+                  "Property": "Category"
+                }
+              },
+              "queryRef": "QA_Checks.Category",
+              "nativeQueryRef": "Category"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "QA Matrix: Expected"
+                }
+              },
+              "queryRef": "_Measures.QA Matrix: Expected",
+              "nativeQueryRef": "QA Matrix: Expected"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "QA Matrix: Actual"
+                }
+              },
+              "queryRef": "_Measures.QA Matrix: Actual",
+              "nativeQueryRef": "QA Matrix: Actual"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "QA Matrix: Variance"
+                }
+              },
+              "queryRef": "_Measures.QA Matrix: Variance",
+              "nativeQueryRef": "QA Matrix: Variance"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "QA Matrix: Result"
+                }
+              },
+              "queryRef": "_Measures.QA Matrix: Result",
+              "nativeQueryRef": "QA Matrix: Result"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "visual": {
+    "name": "htmlRenderer",
+    "displayName": "HTML Renderer",
+    "guid": "htmlRendererB92E24D6E64AB7259BEBEB88DEE2A945",
+    "visualClassName": "Visual",
+    "version": "1.0.0.0",
+    "description": "Renders a DAX measure or column containing HTML markup directly inside the Power BI report canvas. Ideal for documentation panels, reference pages, and richly formatted content.",
+    "supportUrl": "https://github.com/YOUR_USERNAME/html-renderer-pbiviz/issues",
+    "gitHubUrl": "https://github.com/YOUR_USERNAME/html-renderer-pbiviz"
+  },
+  "author": {
+    "name": "YOUR NAME",
+    "email": "YOUR EMAIL"
+  },
+  "apiVersion": "5.3.0",
+  "style": "style/visual.less",
+  "stringResources": {},
+  "capabilities": {
+    "dataRoles": [
+      {
+        "displayName": "HTML Content",
+        "name": "htmlContent",
+        "kind": "GroupingOrMeasure",
+        "description": "A text measure or column containing valid HTML markup"
+      }
+    ],
+    "dataViewMappings": [
+      {
+        "conditions": [
+          {
+            "htmlContent": {
+              "max": 1
+            }
+          }
+        ],
+        "table": {
+          "rows": {
+            "select": [
+              {
+                "for": {
+                  "in": "htmlContent"
+                }
+              }
+            ],
+            "dataReductionAlgorithm": {
+              "top": {
+                "count": 1
+              }
+            }
+          }
+        }
+      }
+    ],
+    "objects": {
+      "htmlRendererSettings": {
+        "displayName": "HTML Renderer Settings",
+        "properties": {
+          "showBorder": {
+            "displayName": "Show Border",
+            "description": "Show a 1px border around the visual",
+            "type": {
+              "bool": true
+            }
+          },
+          "borderColor": {
+            "displayName": "Border Color",
+            "description": "Border colour when Show Border is enabled",
+            "type": {
+              "fill": {
+                "solid": {
+                  "color": true
+                }
+              }
+            }
+          },
+          "backgroundColor": {
+            "displayName": "Background Color",
+            "description": "Background colour shown before HTML loads",
+            "type": {
+              "fill": {
+                "solid": {
+                  "color": true
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "privileges": [],
+    "supportsLandingPage": true,
+    "supportsEmptyDataView": true
+  },
+  "content": {
+    "js": "var htmlRendererB92E24D6E64AB7259BEBEB88DEE2A945;(()=>{\"use strict\";var e={484(e,t,i){i.d(t,{S:()=>o});var s=i(674);class a extends s.z.Tn{constructor(){super(...arguments),this.showBorder=new s.z.jF({name:\"showBorder\",displayName:\"Show Border\",description:\"Show a 1px border around the visual\",value:!1}),this.borderColor=new s.z.sk({name:\"borderColor\",displayName:\"Border Color\",description:\"Border colour when Show Border is enabled\",value:{value:\"#E0E0E0\"}}),this.backgroundColor=new s.z.sk({name:\"backgroundColor\",displayName:\"Background Color\",description:\"Background colour shown before HTML loads\",value:{value:\"#FFFFFF\"}}),this.name=\"htmlRendererSettings\",this.displayName=\"HTML Renderer Settings\",this.slices=[this.showBorder,this.borderColor,this.backgroundColor]}}class o extends s.z.Kx{constructor(){super(...arguments),this.htmlRendererSettings=new a,this.cards=[this.htmlRendererSettings]}}},292(e,t,i){function s(e){var t,i;if(!(null===(i=null===(t=null==e?void 0:e.table)||void 0===t?void 0:t.rows)||void 0===i?void 0:i.length))return null;const s=e.table.rows[0];if(!(null==s?void 0:s.length))return null;const a=s[0];if(null==a)return null;const o=String(a).trim();return o.length>0?o:null}i.d(t,{Y:()=>s})},205(e,t,i){i.d(t,{b:()=>l});var s=i(674),a=i(484),o=i(292);class l{constructor(e){this.formattingSettingsService=new s.O,this.container=document.createElement(\"div\"),this.container.className=\"html-renderer-container\",e.element.appendChild(this.container),this.iframe=document.createElement(\"iframe\"),this.iframe.setAttribute(\"sandbox\",\"allow-scripts allow-same-origin allow-popups\"),this.iframe.className=\"html-renderer-iframe\",this.container.appendChild(this.iframe)}update(e){var t,i;this.formattingSettings=this.formattingSettingsService.populateFormattingSettingsModel(a.S,null===(t=e.dataViews)||void 0===t?void 0:t[0]);const s=this.formattingSettings.htmlRendererSettings,{width:l,height:n}=e.viewport;this.container.style.backgroundColor=s.backgroundColor.value.value,this.container.style.border=s.showBorder.value?`1px solid ${s.borderColor.value.value}`:\"none\",this.iframe.style.width=`${l}px`,this.iframe.style.height=`${n}px`;const r=(0,o.Y)(null===(i=e.dataViews)||void 0===i?void 0:i[0]);this.iframe.srcdoc=null!=r?r:'<html><body style=\"margin:0;display:flex;align-items:center;justify-content:center;height:100vh;font-family:sans-serif;color:#888;font-size:14px;\">Add an HTML Content field to render</body></html>'}getFormattingModel(){return this.formattingSettingsService.buildFormattingModel(this.formattingSettings)}destroy(){this.container.remove()}}},754(e,t,i){i.d(t,{Kx:()=>l,St:()=>n,Tn:()=>r,jF:()=>d,sk:()=>u});var s=i(639);class a{}class o extends a{}class l{}class n extends a{}class r extends o{}class c extends a{constructor(e){super(),Object.assign(this,e)}getFormattingSlice(e,t){const i=this.type,s=this.name,a={displayName:t&&this.displayNameKey?t.getDisplayName(this.displayNameKey):this.displayName,description:t&&this.descriptionKey?t.getDisplayName(this.descriptionKey):this.description,uid:e+\"-\"+s};return Object.assign(Object.assign({},a),{control:{type:i,properties:this.getFormattingComponent(e,t)}})}getFormattingComponent(e,t){return{descriptor:s.y(e,this),value:this.value}}getRevertToDefaultDescriptor(e){return[{objectName:e,propertyName:this.name}]}setPropertiesValues(e,t){var i;const a=null===(i=null==e?void 0:e[t])||void 0===i?void 0:i[this.name];this.value=s.D(this,a,this.value)}}class d extends c{constructor(e){super(e),this.type=\"ToggleSwitch\"}}class u extends c{constructor(e){super(e),this.type=\"ColorPicker\"}getFormattingComponent(e){return Object.assign(Object.assign({},super.getFormattingComponent(e)),{defaultColor:this.defaultColor,isNoFillItemSupported:this.isNoFillItemSupported})}}},667(e,t,i){i.d(t,{A:()=>a});var s=i(754);const a=class{constructor(e){this.localizationManager=e}populateFormattingSettingsModel(e,t){var i,a;const o=new e,l=null===(i=null==t?void 0:t.metadata)||void 0===i?void 0:i.objects;return l&&(null===(a=o.cards)||void 0===a||a.forEach(e=>{var t;e instanceof s.St&&(null===(t=e.topLevelSlice)||void 0===t||t.setPropertiesValues(l,e.name)),(e instanceof s.Tn?[e]:e.groups).forEach(t=>{var i,s,a,o;null===(i=t.topLevelSlice)||void 0===i||i.setPropertiesValues(l,e.name),null===(s=null==t?void 0:t.slices)||void 0===s||s.forEach(t=>{null==t||t.setPropertiesValues(l,e.name)}),null===(o=null===(a=null==t?void 0:t.container)||void 0===a?void 0:a.containerItems)||void 0===o||o.forEach(t=>{var i;null===(i=null==t?void 0:t.slices)||void 0===i||i.forEach(t=>{null==t||t.setPropertiesValues(l,e.name)})})})})),o}buildFormattingModel(e){const t={cards:[]};return e.cards.filter(({visible:e=!0})=>e).forEach(e=>{var i;const a={displayName:this.localizationManager&&e.displayNameKey?this.localizationManager.getDisplayName(e.displayNameKey):e.displayName,description:this.localizationManager&&e.descriptionKey?this.localizationManager.getDisplayName(e.descriptionKey):e.description,groups:[],uid:e.name+\"-card\",analyticsPane:e.analyticsPane},o=e.name;if(e.topLevelSlice){const t=e.topLevelSlice.getFormattingSlice(o,this.localizationManager);t.suppressDisplayName=!0,a.topLevelToggle=t}null===(i=e.onPreProcess)||void 0===i||i.call(e);const l=e instanceof s.Tn;(l?[e].filter(({visible:e=!0})=>e):e.groups.filter(({visible:e=!0})=>e)).forEach(e=>{const t=e.name+\"-group\",i={displayName:l?void 0:this.localizationManager&&e.displayNameKey?this.localizationManager.getDisplayName(e.displayNameKey):e.displayName,description:l?void 0:this.localizationManager&&e.descriptionKey?this.localizationManager.getDisplayName(e.descriptionKey):e.description,slices:[],uid:t,collapsible:e.collapsible,delaySaveSlices:e.delaySaveSlices,disabled:e.disabled,disabledReason:e.disabledReason};a.groups.push(i);const s={};if(e.container){const a=e.container,l=t+\"-container\",n={displayName:this.localizationManager&&a.displayNameKey?this.localizationManager.getDisplayName(a.displayNameKey):a.displayName,description:this.localizationManager&&a.descriptionKey?this.localizationManager.getDisplayName(a.descriptionKey):a.description,containerItems:[],uid:l};a.containerItems.forEach(e=>{const t=e.displayNameKey?e.displayNameKey:e.displayName,i=l+t,a={displayName:this.localizationManager&&e.displayNameKey?this.localizationManager.getDisplayName(e.displayNameKey):e.displayName,slices:[],uid:i};this.buildFormattingSlices({slices:e.slices,objectName:o,sliceNames:s,formattingSlices:a.slices}),n.containerItems.push(a)}),i.container=n}if(e.slices){if(e.topLevelSlice){const t=e.topLevelSlice.getFormattingSlice(o,this.localizationManager);t.suppressDisplayName=!0,(null==i.displayName?a:i).topLevelToggle=t}this.buildFormattingSlices({slices:e.slices,objectName:o,sliceNames:s,formattingSlices:i.slices})}}),a.revertToDefaultDescriptors=this.getRevertToDefaultDescriptor(e),t.cards.push(a)}),t}buildFormattingSlices({slices:e,objectName:t,sliceNames:i,formattingSlices:s}){null==e||e.filter(({visible:e=!0})=>e).forEach(e=>{const a=null==e?void 0:e.getFormattingSlice(t,this.localizationManager);a&&(void 0===i[e.name]?i[e.name]=0:(i[e.name]++,a.uid=`${a.uid}-${i[e.name]}`),s.push(a))})}getRevertToDefaultDescriptor(e){var t;const i={},a=[];let o,l=[];return e instanceof s.St&&e.topLevelSlice&&a.push(...null===(t=e.topLevelSlice)||void 0===t?void 0:t.getRevertToDefaultDescriptor(e.name)),(e instanceof s.Tn?[e].filter(({visible:e=!0})=>e):e.groups.filter(({visible:e=!0})=>e)).forEach(t=>{var s,n;o=this.getSlicesRevertToDefaultDescriptor(e.name,t.slices,i,t.topLevelSlice),null===(n=null===(s=t.container)||void 0===s?void 0:s.containerItems)||void 0===n||n.forEach(t=>{l=l.concat(this.getSlicesRevertToDefaultDescriptor(e.name,t.slices,i))}),a.push(...o.concat(l))}),a}getSlicesRevertToDefaultDescriptor(e,t,i,s){let a=[];return s&&(i[s.name]=!0,a=a.concat(s.getRevertToDefaultDescriptor(e))),null==t||t.forEach(t=>{t&&!i[t.name]&&(i[t.name]=!0,a=a.concat(t.getRevertToDefaultDescriptor(e)))}),a}}},674(e,t,i){i.d(t,{O:()=>a.A,z:()=>s});var s=i(754),a=i(667)},639(e,t,i){function s(e,t){return{objectName:e,propertyName:t.name,selector:t.selector,altConstantValueSelector:t.altConstantSelector,instanceKind:t.instanceKind}}function a(e,t,i){return null==t||\"object\"==typeof t&&!t.solid?i:t.solid?{value:null==t?void 0:t.solid.color}:\"Dropdown\"===(null==e?void 0:e.type)&&e.items?e.items.find(e=>e.value==t):t}i.d(t,{D:()=>a,y:()=>s})}},t={};function i(s){var a=t[s];if(void 0!==a)return a.exports;var o=t[s]={exports:{}};return e[s](o,o.exports,i),o.exports}i.d=(e,t)=>{for(var s in t)i.o(t,s)&&!i.o(e,s)&&Object.defineProperty(e,s,{enumerable:!0,get:t[s]})},i.o=(e,t)=>Object.prototype.hasOwnProperty.call(e,t),i.r=e=>{\"undefined\"!=typeof Symbol&&Symbol.toStringTag&&Object.defineProperty(e,Symbol.toStringTag,{value:\"Module\"}),Object.defineProperty(e,\"__esModule\",{value:!0})};var s={};(()=>{i.r(s),i.d(s,{default:()=>o});var e=i(205),t=window.powerbi,a={name:\"htmlRendererB92E24D6E64AB7259BEBEB88DEE2A945\",displayName:\"HTML Renderer\",class:\"Visual\",apiVersion:\"5.3.0\",create:t=>{if(e.b)return new e.b(t);throw\"Visual instance not found\"},createModalDialog:(e,t,i)=>{const s=globalThis.dialogRegistry;e in s&&new s[e](t,i)},custom:!0};void 0!==t&&(t.visuals=t.visuals||{},t.visuals.plugins=t.visuals.plugins||{},t.visuals.plugins.htmlRendererB92E24D6E64AB7259BEBEB88DEE2A945=a);const o=a})(),htmlRendererB92E24D6E64AB7259BEBEB88DEE2A945=s})();",
+    "css": ".html-renderer-container {\n  width: 100%;\n  height: 100%;\n  overflow: hidden;\n  position: relative;\n  box-sizing: border-box;\n}\n.html-renderer-iframe {\n  display: block;\n  border: none;\n}\n\n",
+    "iconBase64": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAA2RpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuMC1jMDYwIDYxLjEzNDc3NywgMjAxMC8wMi8xMi0xNzozMjowMCAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0UmVmPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VSZWYjIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDpBOEJGMzkxN0NBRDNFMDExQTcxQ0JFODI3ODBCQUE5RSIgeG1wTU06RG9jdW1lbnRJRD0ieG1wLmRpZDo3NEY1QjA1NUQ0OTAxMUUwQTgxREI2NjMxMkNEMUNEMyIgeG1wTU06SW5zdGFuY2VJRD0ieG1wLmlpZDo3NEY1QjA1NEQ0OTAxMUUwQTgxREI2NjMxMkNEMUNEMyIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgQ1M1IFdpbmRvd3MiPiA8eG1wTU06RGVyaXZlZEZyb20gc3RSZWY6aW5zdGFuY2VJRD0ieG1wLmlpZDo5Mjk5RDU1ODBGRDRFMDExQTcxQ0JFODI3ODBCQUE5RSIgc3RSZWY6ZG9jdW1lbnRJRD0ieG1wLmRpZDpBOEJGMzkxN0NBRDNFMDExQTcxQ0JFODI3ODBCQUE5RSIvPiA8L3JkZjpEZXNjcmlwdGlvbj4gPC9yZGY6UkRGPiA8L3g6eG1wbWV0YT4gPD94cGFja2V0IGVuZD0iciI/PpDoNX0AAAI3SURBVHjarJRLSFVRFIY9t7SiRDGLoEEPCRJRaCSYkxCiFCXCF+LIMExQLkilgumgwkbdBuWDRC2EomhURCOjgagkXEgKLUKhidobM6H0+i34rxyPnuvEA5/rXPda/1l7739vJxKJxG3ls93+hEKhTILxJhgMftmsiPxdhHw4CfepeR8dCyjWwwB0kZy3iVgCoQ2ewnmXxhrBD7Cgr/ZQVA17fDRPw2UYhzK6G99IsBse6/0QNME+H8FT4EA/YiPqOgA1q4IMzBNuw6iKjkCpj+Av+AdnEEmD3bxfhzvuDk30HaEaLsEkXCO53rN+Bwg5qsvTuj/TjGYtx9nINhRmEx7AYWiFW7AXOuEcbPOUvIZ2mnrl+PkQUbNEh4QHNKUSDdsSBWEOlmxTEfvs26FL9Khe211if6Acgee+xo7xzMgBxfq9qPe3fgWBGN2lEnqtG9nExM7CV3jp3bDos2bKJB0nHFRxAxRpA/5CIXyHh5ABv6GZqd9dJ6iz2SjbxMMypGhJFtTlNzu3kK7xgDxpove8U66FK2A+s6nul5gVVMEL+Ak7lG/T+g9JcIOGar2CRUoogxMwpP/bLTJMB9bRhDbkk5bBUU0y3ES0xS04CBfN9RSHiY90vJK0BHaSzG9h2eejS3RJeVfdtrGzuGyd8CX7Yq6ExuCH63jaVMPkFOv6OibB6DKs2+VEQp+WYBoqERn2sVWWRNN0YurIfeL14U6YkpkLYCSG6e0yqdCxvKBLIm5FgAEAV0nKuwMYRUsAAAAASUVORK5CYII="
+  },
+  "visualEntryPoint": "",
+  "externalJS": [],
+  "assets": {
+    "icon": "assets/icon.png"
+  }
+}

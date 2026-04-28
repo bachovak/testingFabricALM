@@ -1,0 +1,72 @@
+table Dim_ServiceType
+	lineageTag: d3a528e7-bc30-45d7-931f-7c85be444fbb
+
+	column ServiceKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 5caa6d2d-8bfc-4276-a6fa-4ed3dd726f0f
+		summarizeBy: none
+		sourceColumn: ServiceKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ServiceName
+		dataType: string
+		lineageTag: 2e01fc1a-c427-4fe0-8ba3-afb629010038
+		summarizeBy: none
+		sourceColumn: ServiceName
+
+		annotation SummarizationSetBy = Automatic
+
+	column TargetMarginPct
+		dataType: double
+		lineageTag: ae9420cb-0a87-4e16-b8a2-55bf701377bd
+		summarizeBy: none
+		sourceColumn: TargetMarginPct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CostRatePerPallet
+		dataType: double
+		lineageTag: fe6b7e5d-64a3-44ba-ac61-0b94683f648c
+		summarizeBy: none
+		sourceColumn: CostRatePerPallet
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TargetMarginLabel
+		dataType: string
+		lineageTag: c571b335-dd3e-4ff0-bf4e-54c05ee268bf
+		summarizeBy: none
+		sourceColumn: TargetMarginLabel
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_ServiceType = m
+		mode: import
+		source =
+				let
+				    Source = LoadCSV("Dim_ServiceType.csv"),
+				    Typed  = Table.TransformColumnTypes(Source, {
+				                 {"ServiceKey",        Int8.Type},
+				                 {"ServiceName",       type text},
+				                 {"TargetMarginPct",   type number},
+				                 {"CostRatePerPallet", type number}
+				             }),
+				    // Convert decimal target margin to display percentage
+				    AddTargetLabel = Table.AddColumn(Typed, "TargetMarginLabel",
+				                         each Text.From(Number.Round([TargetMarginPct]*100,1)) & "%",
+				                         type text)
+				in
+				    AddTargetLabel
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+	annotation DiscourageImplicitMeasures = true
+

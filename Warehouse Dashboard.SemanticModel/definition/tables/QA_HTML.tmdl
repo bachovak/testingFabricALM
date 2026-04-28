@@ -1,0 +1,528 @@
+table QA_HTML
+	lineageTag: 1490aa42-aea8-4c5b-9aff-58a2653d09ac
+
+	column html_content = ```
+			"<!DOCTYPE html>
+			<html lang=""en"">
+			<head>
+			<meta charset=""UTF-8"">
+			<meta name=""viewport"" content=""width=1280"">
+			<title>QA Reference</title>
+			<style>
+			  @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap');
+			 
+			  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+			 
+			  :root {
+			    --navy:   #1D1D1B;
+			    --yellow: #FFCC00;
+			    --red:    #D40511;
+			    --pass:   #1D9E75;
+			    --fail:   #D40511;
+			    --bg:     #F7F6F2;
+			    --card:   #FFFFFF;
+			    --border: #E2E0D8;
+			    --muted:  #7A7870;
+			    --code-bg:#1D1D1B;
+			    --code-fg:#FFCC00;
+			  }
+			 
+			  html, body {
+			    width: 1280px;
+			    height: 720px;
+			    overflow: hidden;
+			    background: var(--bg);
+			    font-family: 'DM Sans', sans-serif;
+			    font-size: 12px;
+			    color: var(--navy);
+			  }
+			 
+			  /* ── LAYOUT ── */
+			  .shell {
+			    display: grid;
+			    grid-template-columns: 192px 1fr;
+			    grid-template-rows: 48px 1fr;
+			    width: 1280px;
+			    height: 720px;
+			  }
+			 
+			  /* ── TOP BAR ── */
+			  .topbar {
+			    grid-column: 1 / -1;
+			    background: var(--navy);
+			    display: flex;
+			    align-items: center;
+			    padding: 0 20px;
+			    gap: 14px;
+			  }
+			  .topbar-badge {
+			    background: var(--yellow);
+			    color: var(--navy);
+			    font-size: 9px;
+			    font-weight: 500;
+			    padding: 3px 8px;
+			    border-radius: 3px;
+			    letter-spacing: .06em;
+			    font-family: 'DM Mono', monospace;
+			  }
+			  .topbar-title { font-size: 13px; font-weight: 500; color: #fff; }
+			  .topbar-sub   { font-size: 11px; color: #888; margin-left: auto; }
+			 
+			  /* ── SIDEBAR NAV ── */
+			  .sidebar {
+			    background: var(--navy);
+			    padding: 14px 0;
+			    display: flex;
+			    flex-direction: column;
+			    gap: 2px;
+			    overflow: hidden;
+			  }
+			  .nav-section {
+			    font-size: 9px;
+			    font-weight: 500;
+			    color: #555;
+			    text-transform: uppercase;
+			    letter-spacing: .08em;
+			    padding: 10px 16px 4px;
+			    font-family: 'DM Mono', monospace;
+			  }
+			  .nav-item {
+			    display: flex;
+			    align-items: center;
+			    gap: 8px;
+			    padding: 7px 16px;
+			    cursor: pointer;
+			    color: #999;
+			    font-size: 11px;
+			    border-left: 2px solid transparent;
+			    transition: all .12s;
+			  }
+			  .nav-item:hover { color: #fff; background: rgba(255,255,255,.04); }
+			  .nav-item.active { color: var(--yellow); border-left-color: var(--yellow); background: rgba(255,204,0,.06); }
+			  .nav-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
+			 
+			  /* ── MAIN CONTENT ── */
+			  .content {
+			    overflow-y: auto;
+			    overflow-x: hidden;
+			    padding: 20px 24px;
+			    background: var(--bg);
+			  }
+			  .content::-webkit-scrollbar { width: 4px; }
+			  .content::-webkit-scrollbar-track { background: transparent; }
+			  .content::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+			 
+			  .panel { display: none; }
+			  .panel.active { display: block; }
+			 
+			  /* ── TYPOGRAPHY ── */
+			  .section-title {
+			    font-size: 16px;
+			    font-weight: 500;
+			    color: var(--navy);
+			    margin-bottom: 4px;
+			  }
+			  .section-sub {
+			    font-size: 11px;
+			    color: var(--muted);
+			    margin-bottom: 16px;
+			    line-height: 1.5;
+			  }
+			  .body-text {
+			    font-size: 11.5px;
+			    color: var(--navy);
+			    line-height: 1.65;
+			    margin-bottom: 12px;
+			  }
+			  .label {
+			    font-size: 9.5px;
+			    font-weight: 500;
+			    text-transform: uppercase;
+			    letter-spacing: .07em;
+			    color: var(--muted);
+			    margin-bottom: 6px;
+			    font-family: 'DM Mono', monospace;
+			  }
+			 
+			  /* ── CARDS ── */
+			  .card {
+			    background: var(--card);
+			    border: 1px solid var(--border);
+			    border-radius: 6px;
+			    padding: 14px 16px;
+			    margin-bottom: 12px;
+			  }
+			  .card-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+			  .card-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+			 
+			  /* ── THREE-LAYER CARDS ── */
+			  .layer-card {
+			    background: var(--card);
+			    border: 1px solid var(--border);
+			    border-radius: 6px;
+			    padding: 12px 14px;
+			    border-top: 3px solid var(--yellow);
+			  }
+			  .layer-card.red  { border-top-color: var(--red); }
+			  .layer-card.pass { border-top-color: var(--pass); }
+			  .layer-title { font-size: 12px; font-weight: 500; margin-bottom: 4px; }
+			  .layer-desc  { font-size: 11px; color: var(--muted); line-height: 1.5; }
+			 
+			  /* ── CODE BLOCKS ── */
+			  .code-block {
+			    background: var(--code-bg);
+			    border-radius: 5px;
+			    padding: 10px 14px;
+			    margin: 8px 0 12px;
+			    font-family: 'DM Mono', monospace;
+			    font-size: 10.5px;
+			    color: var(--code-fg);
+			    line-height: 1.7;
+			    white-space: pre;
+			  }
+			  .code-block .cm { color: #666; }
+			  .code-block .kw { color: #7dd3fc; }
+			  .code-block .fn { color: #c084fc; }
+			  .code-block .st { color: #86efac; }
+			  .code-block .nm { color: #fdba74; }
+			 
+			  /* ── TABLES ── */
+			  .ref-table { width: 100%; border-collapse: collapse; margin-bottom: 12px; font-size: 11px; }
+			  .ref-table th {
+			    background: var(--navy);
+			    color: #fff;
+			    font-weight: 500;
+			    padding: 7px 10px;
+			    text-align: left;
+			    font-size: 10px;
+			    letter-spacing: .03em;
+			  }
+			  .ref-table td {
+			    padding: 6px 10px;
+			    border-bottom: 1px solid var(--border);
+			    vertical-align: top;
+			    line-height: 1.45;
+			    color: var(--navy);
+			  }
+			  .ref-table tr:nth-child(even) td { background: #FAFAF8; }
+			  .ref-table tr:last-child td { border-bottom: none; }
+			 
+			  /* ── BADGES ── */
+			  .badge {
+			    display: inline-block;
+			    font-size: 9.5px;
+			    font-weight: 500;
+			    padding: 2px 7px;
+			    border-radius: 10px;
+			    font-family: 'DM Mono', monospace;
+			  }
+			  .badge-pass { background: #EAF3DE; color: #3B6D11; }
+			  .badge-fail { background: #FCEBEB; color: #A32D2D; }
+			  .badge-warn { background: #FAEEDA; color: #854F0B; }
+			  .badge-info { background: #E6F1FB; color: #185FA5; }
+			 
+			  /* ── CHECKLIST ── */
+			  .checklist { list-style: none; margin-bottom: 12px; }
+			  .checklist li {
+			    display: flex;
+			    gap: 8px;
+			    padding: 5px 0;
+			    border-bottom: 1px solid var(--border);
+			    font-size: 11px;
+			    line-height: 1.4;
+			    align-items: flex-start;
+			  }
+			  .checklist li:last-child { border-bottom: none; }
+			  .check-num {
+			    width: 18px;
+			    height: 18px;
+			    border-radius: 50%;
+			    background: var(--yellow);
+			    color: var(--navy);
+			    font-size: 9px;
+			    font-weight: 500;
+			    display: flex;
+			    align-items: center;
+			    justify-content: center;
+			    flex-shrink: 0;
+			    margin-top: 1px;
+			    font-family: 'DM Mono', monospace;
+			  }
+			  .check-where { font-size: 10px; color: var(--muted); margin-top: 2px; }
+			 
+			  /* ── NOTE BOXES ── */
+			  .note-box {
+			    border-left: 3px solid var(--yellow);
+			    background: rgba(255,204,0,.07);
+			    padding: 8px 12px;
+			    border-radius: 0 4px 4px 0;
+			    margin-bottom: 12px;
+			    font-size: 11px;
+			    line-height: 1.5;
+			  }
+			  .note-box.red { border-left-color: var(--red); background: rgba(212,5,17,.05); }
+			  .note-box strong { font-weight: 500; }
+			 
+			  /* ── TOLERANCE TABLE ── */
+			  .tol-row { display: flex; align-items: center; gap: 10px; padding: 5px 0; border-bottom: 1px solid var(--border); font-size: 11px; }
+			  .tol-row:last-child { border-bottom: none; }
+			  .tol-type { flex: 1.4; color: var(--navy); }
+			  .tol-val  { flex: 1; font-family: 'DM Mono', monospace; font-size: 10.5px; color: #185FA5; }
+			  .tol-why  { flex: 2; color: var(--muted); font-size: 10.5px; }
+			</style>
+			</head>
+			<body>
+			<div class=""shell"">
+			 
+			  <!-- TOP BAR -->
+			  <div class=""topbar"">
+			    <div class=""topbar-badge"">_QA REFERENCE</div>
+			    <div class=""topbar-title"">QA Validation Page — How It Works</div>
+			    <div class=""topbar-sub"">Hidden page · for model authors only · do not publish to end users</div>
+			  </div>
+			 
+			  <!-- SIDEBAR -->
+			  <nav class=""sidebar"">
+			    <div class=""nav-section"">Overview</div>
+			    <div class=""nav-item active"" onclick=""var ps=document.querySelectorAll('.panel');ps.forEach(function(p){p.classList.remove('active')});var ns=document.querySelectorAll('.nav-item');ns.forEach(function(n){n.classList.remove('active')});document.getElementById('panel-overview').classList.add('active');this.classList.add('active');""><span class=""nav-dot""></span>What it solves</div>
+			    <div class=""nav-item"" onclick=""var ps=document.querySelectorAll('.panel');ps.forEach(function(p){p.classList.remove('active')});var ns=document.querySelectorAll('.nav-item');ns.forEach(function(n){n.classList.remove('active')});document.getElementById('panel-layers').classList.add('active');this.classList.add('active');""><span class=""nav-dot""></span>Three-layer logic</div>
+			 
+			    <div class=""nav-section"">Building checks</div>
+			    <div class=""nav-item"" onclick=""var ps=document.querySelectorAll('.panel');ps.forEach(function(p){p.classList.remove('active')});var ns=document.querySelectorAll('.nav-item');ns.forEach(function(n){n.classList.remove('active')});document.getElementById('panel-groundtruth').classList.add('active');this.classList.add('active');""><span class=""nav-dot""></span>Ground truth</div>
+			    <div class=""nav-item"" onclick=""var ps=document.querySelectorAll('.panel');ps.forEach(function(p){p.classList.remove('active')});var ns=document.querySelectorAll('.nav-item');ns.forEach(function(n){n.classList.remove('active')});document.getElementById('panel-dax').classList.add('active');this.classList.add('active');""><span class=""nav-dot""></span>DAX patterns</div>
+			    <div class=""nav-item"" onclick=""var ps=document.querySelectorAll('.panel');ps.forEach(function(p){p.classList.remove('active')});var ns=document.querySelectorAll('.nav-item');ns.forEach(function(n){n.classList.remove('active')});document.getElementById('panel-tolerances').classList.add('active');this.classList.add('active');""><span class=""nav-dot""></span>Tolerances</div>
+			 
+			    <div class=""nav-section"">Maintaining</div>
+			    <div class=""nav-item"" onclick=""var ps=document.querySelectorAll('.panel');ps.forEach(function(p){p.classList.remove('active')});var ns=document.querySelectorAll('.nav-item');ns.forEach(function(n){n.classList.remove('active')});document.getElementById('panel-newyear').classList.add('active');this.classList.add('active');""><span class=""nav-dot""></span>Adding a new year</div>
+			    <div class=""nav-item"" onclick=""var ps=document.querySelectorAll('.panel');ps.forEach(function(p){p.classList.remove('active')});var ns=document.querySelectorAll('.nav-item');ns.forEach(function(n){n.classList.remove('active')});document.getElementById('panel-failures').classList.add('active');this.classList.add('active');""><span class=""nav-dot""></span>Failure diagnosis</div>
+			    <div class=""nav-item"" onclick=""var ps=document.querySelectorAll('.panel');ps.forEach(function(p){p.classList.remove('active')});var ns=document.querySelectorAll('.nav-item');ns.forEach(function(n){n.classList.remove('active')});document.getElementById('panel-naming').classList.add('active');this.classList.add('active');""><span class=""nav-dot""></span>Naming & folders</div>
+			  </nav>
+			 
+			  <!-- MAIN -->
+			  <main class=""content"">
+			 
+			    <!-- OVERVIEW -->
+			    <div class=""panel active"" id=""panel-overview"">
+			      <div class=""section-title"">What problem the QA page solves</div>
+			      <div class=""section-sub"">Power BI models break silently. This page catches those breaks before they reach end users.</div>
+			      <p class=""body-text"">A relationship accidentally set to bidirectional, a renamed column, or a copy-paste error in a DAX measure can all cause a measure to return the wrong number — with no error message. The report simply shows different data, and nobody notices until a business user spots it weeks later.</p>
+			      <p class=""body-text"">This page compares what your measures <em>actually</em> return against hardcoded expected values derived directly from the source data. Any drift causes a FAIL flag to appear immediately.</p>
+			      <div class=""card-grid-3"">
+			        <div class=""layer-card"">
+			          <div class=""layer-title"">Expected values</div>
+			          <div class=""layer-desc"">Hardcoded constants from the source CSV or database. Never affected by model changes. The permanent ground truth.</div>
+			        </div>
+			        <div class=""layer-card red"">
+			          <div class=""layer-title"">Actual values</div>
+			          <div class=""layer-desc"">Your real business measures wrapped in ALL( Dim_Date ) so slicers cannot interfere. Always returns the same number regardless of what the user has selected.</div>
+			        </div>
+			        <div class=""layer-card pass"">
+			          <div class=""layer-title"">Pass / Fail flags</div>
+			          <div class=""layer-desc"">IF( ABS(actual − expected) &lt; tolerance, 1, 0 ). Used for conditional formatting. Turns red the instant something breaks.</div>
+			        </div>
+			      </div>
+			      <div class=""note-box""><strong>Rule of thumb:</strong> validate your primary revenue measure, cost, a derived ratio (margin %), two YTD checkpoints, and one PY check. That covers the majority of real-world failure modes in 8–10 checks.</div>
+			    </div>
+			 
+			    <!-- THREE-LAYER LOGIC -->
+			    <div class=""panel"" id=""panel-layers"">
+			      <div class=""section-title"">The three-layer structure</div>
+			      <div class=""section-sub"">Every single QA check follows the same three-part pattern — regardless of which measure or time period you are testing.</div>
+			      <table class=""ref-table"">
+			        <tr><th>Layer</th><th>What it is</th><th>Why it must be this way</th></tr>
+			        <tr><td><span class=""badge badge-info"">1 — Expected</span></td><td>A hardcoded constant measure. The number from your source data, calculated outside Power BI.</td><td>If you calculate the expected value inside Power BI using another measure, you are comparing one potentially broken measure against another. The expected value must be immune to model changes.</td></tr>
+			        <tr><td><span class=""badge badge-warn"">2 — Actual</span></td><td>Your real business measure wrapped in CALCULATE with ALL( Dim_Date ) and a precise year/month filter.</td><td>ALL( Dim_Date ) removes the page slicer context so the result is always the same regardless of what filters are applied on other pages or on this page.</td></tr>
+			        <tr><td><span class=""badge badge-pass"">3 — Pass/Fail</span></td><td>IF( ABS(actual − expected) &lt; tolerance, 1, 0 ). Returns 1 for pass, 0 for fail.</td><td>A binary output is cleaner than reading numbers. Drives conditional formatting without any manual interpretation.</td></tr>
+			      </table>
+			      <div class=""note-box red""><strong>Critical:</strong> the disconnected QA_Checks table (created via Enter Data, no relationships) provides the row dimension for the Table visual. The four SWITCH measures (Expected, Actual, Variance, Result) use SELECTEDVALUE( QA_Checks[CheckID] ) to return the right value for each row.</div>
+			    </div>
+			 
+			    <!-- GROUND TRUTH -->
+			    <div class=""panel"" id=""panel-groundtruth"">
+			      <div class=""section-title"">How to get ground truth values</div>
+			      <div class=""section-sub"">Always calculate expected values from outside Power BI. Three options depending on what you have access to.</div>
+			      <div class=""card-grid-3"">
+			        <div class=""card"">
+			          <div class=""label"">Option A — Python (CSV)</div>
+			          <div class=""layer-desc"" style=""margin-bottom:8px"">Most reliable. Run once, record output, paste as constants.</div>
+			          <div class=""code-block""><span class=""kw"">import</span> csv
+			<span class=""kw"">from</span> collections <span class=""kw"">import</span> defaultdict
+			 
+			totals = defaultdict(<span class=""fn"">float</span>)
+			<span class=""kw"">with</span> <span class=""fn"">open</span>(<span class=""st"">'Fact_Table.csv'</span>) <span class=""kw"">as</span> f:
+			  <span class=""kw"">for</span> row <span class=""kw"">in</span> csv.<span class=""fn"">DictReader</span>(f):
+			    yr = <span class=""fn"">int</span>(row[<span class=""st"">'DateKey'</span>][:<span class=""nm"">4</span>])
+			    totals[yr] += <span class=""fn"">float</span>(row[<span class=""st"">'Revenue'</span>])
+			 
+			<span class=""fn"">print</span>(totals[<span class=""nm"">2023</span>])</div>
+			        </div>
+			        <div class=""card"">
+			          <div class=""label"">Option B — SQL (database)</div>
+			          <div class=""layer-desc"" style=""margin-bottom:8px"">Run against the same schema Power BI loads from.</div>
+			          <div class=""code-block""><span class=""kw"">SELECT</span>
+			  <span class=""fn"">YEAR</span>(TransactionDate) <span class=""kw"">AS</span> Yr,
+			  <span class=""fn"">SUM</span>(Revenue)          <span class=""kw"">AS</span> TotalRev,
+			  <span class=""fn"">SUM</span>(Cost)             <span class=""kw"">AS</span> TotalCost,
+			  <span class=""fn"">AVG</span>(UtilisationPct)   <span class=""kw"">AS</span> AvgUtil
+			<span class=""kw"">FROM</span> Fact_Revenue
+			<span class=""kw"">GROUP BY</span> <span class=""fn"">YEAR</span>(TransactionDate)
+			<span class=""kw"">ORDER BY</span> <span class=""nm"">1</span>;</div>
+			        </div>
+			        <div class=""card"">
+			          <div class=""label"">Option C — Power Query preview</div>
+			          <div class=""layer-desc"" style=""margin-bottom:8px"">No external tools needed. Use Group By in the PQ editor before loading.</div>
+			          <div class=""layer-desc"">In the Power Query editor: select your fact table → Transform → Group By → Year column → Sum of Revenue. Read the numbers from the preview pane. Do <strong>not</strong> load this grouped table — it is for reading only.</div>
+			        </div>
+			      </div>
+			      <div class=""note-box""><strong>Key rule:</strong> run the script once, record the numbers, and hardcode them. You only need to re-run it when the source data itself changes — not when the model changes.</div>
+			    </div>
+			 
+			    <!-- DAX PATTERNS -->
+			    <div class=""panel"" id=""panel-dax"">
+			      <div class=""section-title"">DAX measure patterns</div>
+			      <div class=""section-sub"">Copy these patterns and substitute your table/column names. The structure never changes — only the names and values do.</div>
+			      <div class=""card-grid-2"">
+			        <div class=""card"">
+			          <div class=""label"">Expected value — full year</div>
+			          <div class=""code-block""><span class=""cm"">-- Hardcoded constant. Nothing more.</span>
+			<span class=""st"">QA Expected: Revenue 2023</span> =
+			    <span class=""nm"">24775802.01</span></div>
+			          <div class=""label"">Actual value — full year</div>
+			          <div class=""code-block""><span class=""st"">QA Actual: Revenue 2023</span> =
+			<span class=""fn"">CALCULATE</span>(
+			    [Total Revenue],
+			    <span class=""fn"">ALL</span>( Dim_Date ),
+			    Dim_Date[Year] = <span class=""nm"">2023</span>
+			)</div>
+			        </div>
+			        <div class=""card"">
+			          <div class=""label"">Actual value — YTD checkpoint</div>
+			          <div class=""code-block""><span class=""cm"">-- Tests DATESYTD accumulates correctly</span>
+			<span class=""st"">QA Actual: Revenue YTD Jun 2023</span> =
+			<span class=""fn"">CALCULATE</span>(
+			    [Total Revenue],
+			    <span class=""fn"">ALL</span>( Dim_Date ),
+			    Dim_Date[Year] = <span class=""nm"">2023</span>,
+			    Dim_Date[Month] &lt;= <span class=""nm"">6</span>
+			)</div>
+			          <div class=""label"">Actual value — PY validation</div>
+			          <div class=""code-block""><span class=""cm"">-- Filter to 2024, call PY measure</span>
+			<span class=""cm"">-- should return 2023 total</span>
+			<span class=""st"">QA Actual: Revenue PY</span> =
+			<span class=""fn"">CALCULATE</span>(
+			    [Total Revenue PY],
+			    <span class=""fn"">ALL</span>( Dim_Date ),
+			    Dim_Date[Year] = <span class=""nm"">2024</span>
+			)</div>
+			        </div>
+			      </div>
+			      <div class=""card"">
+			        <div class=""label"">Pass / Fail — one per check</div>
+			        <div class=""code-block""><span class=""st"">QA Pass: Revenue 2023</span> =
+			<span class=""fn"">IF</span>( <span class=""fn"">ABS</span>( [QA Actual: Revenue 2023] - [QA Expected: Revenue 2023] ) &lt; <span class=""nm"">1</span>, <span class=""nm"">1</span>, <span class=""nm"">0</span> )
+			 
+			<span class=""cm"">-- Then sum all Pass measures into a score:</span>
+			<span class=""st"">QA Checks Passed</span> = [QA Pass: Revenue 2023] + [QA Pass: Cost 2023] + <span class=""cm"">...</span>
+			<span class=""st"">QA Score %</span>       = <span class=""fn"">DIVIDE</span>( [QA Checks Passed], [QA Total Checks], <span class=""nm"">0</span> )</div>
+			      </div>
+			    </div>
+			 
+			    <!-- TOLERANCES -->
+			    <div class=""panel"" id=""panel-tolerances"">
+			      <div class=""section-title"">Tolerance values by measure type</div>
+			      <div class=""section-sub"">Tolerances exist because floating-point arithmetic in DAX produces tiny rounding differences that are not real errors. Setting them too tight causes false failures; too loose and real errors slip through.</div>
+			      <div class=""card"" style=""margin-bottom:12px"">
+			        <div class=""label"">Recommended tolerances</div>
+			        <div class=""tol-row"" style=""font-weight:500;font-size:10px;color:var(--muted);"">
+			          <div class=""tol-type"">Measure type</div>
+			          <div class=""tol-val"">Tolerance</div>
+			          <div class=""tol-why"">Rationale</div>
+			        </div>
+			        <div class=""tol-row""><div class=""tol-type"">Currency (revenue, cost, profit)</div><div class=""tol-val"">&lt; 1</div><div class=""tol-why"">Within €1. Source data rounded to 2 decimal places; aggregation rounding is negligible.</div></div>
+			        <div class=""tol-row""><div class=""tol-type"">Percentage (margin %, utilisation %)</div><div class=""tol-val"">&lt; 0.0001</div><div class=""tol-why"">Percentages stored as decimals. Allows 0.01 percentage point of float precision.</div></div>
+			        <div class=""tol-row""><div class=""tol-type"">Integer counts (SKUs, stock-outs, rows)</div><div class=""tol-val"">&lt; 1</div><div class=""tol-why"">Counts should always be exact. No tolerance needed — if this fails, something is genuinely wrong.</div></div>
+			        <div class=""tol-row""><div class=""tol-type"">Averages (DOH, transit days, ratings)</div><div class=""tol-val"">&lt; 0.01</div><div class=""tol-why"">AVERAGEX over thousands of rows can drift by tiny fractions. 0.01 is safe without masking real errors.</div></div>
+			        <div class=""tol-row""><div class=""tol-type"">Ratios computed from two aggregates</div><div class=""tol-val"">&lt; 0.001</div><div class=""tol-why"">DIVIDE() introduces a second layer of floating-point error on top of both operands.</div></div>
+			      </div>
+			      <div class=""note-box""><strong>If a percentage check keeps failing with variance &lt; 0.0003:</strong> this is a float artifact, not a real error. Widen the tolerance from 0.0001 to 0.001 for that specific check only.</div>
+			      <div class=""note-box red""><strong>Never set tolerance to 0 for currency:</strong> even simple SUM() over millions of rows can produce a result like 24775802.009999998 instead of 24775802.01. A tolerance of &lt; 1 is safe and still catches all real breaks.</div>
+			    </div>
+			 
+			    <!-- NEW YEAR -->
+			    <div class=""panel"" id=""panel-newyear"">
+			      <div class=""section-title"">Adding a new year of checks</div>
+			      <div class=""section-sub"">When new data arrives (e.g. 2025 is now available), follow these 8 steps. Expected time: ~20 minutes once you know the pattern.</div>
+			      <ul class=""checklist"">
+			        <li><span class=""check-num"">1</span><div><div>Re-run the ground truth script against the updated source data for the new year.</div><div class=""check-where"">Python / SQL / Power Query preview</div></div></li>
+			        <li><span class=""check-num"">2</span><div><div>Record the output — at minimum: total revenue, total cost, gross margin %, and any key inventory or operational KPIs.</div><div class=""check-where"">Spreadsheet or notes</div></div></li>
+			        <li><span class=""check-num"">3</span><div><div>Add new Expected measures — one constant per check, named QA Expected: [Metric] [Year].</div><div class=""check-where"">Tabular Editor 2 — copy the 2023 block, change the constant and the name</div></div></li>
+			        <li><span class=""check-num"">4</span><div><div>Add new Actual measures — same pattern, change Dim_Date[Year] = 2025.</div><div class=""check-where"">Tabular Editor 2</div></div></li>
+			        <li><span class=""check-num"">5</span><div><div>Add new Pass/Fail measures — one per check, copy the IF( ABS(...) &lt; tolerance, 1, 0 ) pattern.</div><div class=""check-where"">Tabular Editor 2</div></div></li>
+			        <li><span class=""check-num"">6</span><div><div>Add new rows to the QA_Checks Enter Data table with new CheckIDs (e.g. 11, 12, 13...).</div><div class=""check-where"">Power BI Desktop — Home → Transform data → right-click QA_Checks → Edit</div></div></li>
+			        <li><span class=""check-num"">7</span><div><div>Update the four SWITCH measures (Expected, Actual, Variance, Result) to include the new CheckID cases.</div><div class=""check-where"">Tabular Editor 2</div></div></li>
+			        <li><span class=""check-num"">8</span><div><div>Update QA Total Checks constant to the new total count, and add the new Pass measures to the QA Checks Passed sum.</div><div class=""check-where"">Tabular Editor 2</div></div></li>
+			      </ul>
+			      <div class=""note-box"">For YTD checkpoints in the new year, use end-of-Q1 (Month &lt;= 3), end-of-Q2 (Month &lt;= 6), and end-of-Q3 (Month &lt;= 9). These three checkpoints together catch almost all DATESYTD boundary errors.</div>
+			    </div>
+			 
+			    <!-- FAILURES -->
+			    <div class=""panel"" id=""panel-failures"">
+			      <div class=""section-title"">Failure diagnosis</div>
+			      <div class=""section-sub"">When a check turns red, the pattern of which checks failed tells you exactly where to look.</div>
+			      <table class=""ref-table"">
+			        <tr><th>What fails</th><th>Most likely cause</th><th>Where to look</th></tr>
+			        <tr><td><strong>All checks fail at once</strong></td><td>Dim_Date is not marked as the date table, or the relationship to the main fact was deleted.</td><td>Model view — check the Dim_Date line; Table tools → Mark as date table.</td></tr>
+			        <tr><td><strong>Only PY checks fail</strong></td><td>SAMEPERIODLASTYEAR is broken — date table has gaps or does not cover the full prior year.</td><td>Dim_Date: check min/max dates. Must cover 1 Jan of earliest year through 31 Dec of latest.</td></tr>
+			        <tr><td><strong>Only YTD checks fail</strong></td><td>DATESYTD receiving non-contiguous date range, or slicer interactions not disabled on the QA table visual.</td><td>Format → Edit interactions → set all slicers to None for the QA table.</td></tr>
+			        <tr><td><strong>One metric fails, others pass</strong></td><td>That measure's expression was changed, or a dependent column was renamed.</td><td>Compare the expression in TE2 against the last known version. Check Power Query for column renames.</td></tr>
+			        <tr><td><strong>Percentage off by &lt; 0.0003</strong></td><td>Float artifact — not a real error.</td><td>Widen tolerance for that check from 0.0001 to 0.001.</td></tr>
+			        <tr><td><strong>All actuals return blank</strong></td><td>Dim_Date[Date] column was renamed or the date table mark was removed.</td><td>Verify Dim_Date[Date] exists and is the marked date column.</td></tr>
+			        <tr><td><strong>Revenue passes, margin fails</strong></td><td>Cost measure broke independently — numerator or denominator of margin shifted.</td><td>Check the cost check separately. Look for a new service type with no matching dimension row.</td></tr>
+			      </table>
+			    </div>
+			 
+			    <!-- NAMING -->
+			    <div class=""panel"" id=""panel-naming"">
+			      <div class=""section-title"">Naming convention & display folders</div>
+			      <div class=""section-sub"">Consistent naming keeps QA measures separated from business measures in the field list and makes the TE2 script easy to scan.</div>
+			      <table class=""ref-table"" style=""margin-bottom:14px"">
+			        <tr><th>Measure type</th><th>Pattern</th><th>Example</th><th>Display folder</th></tr>
+			        <tr><td>Expected value</td><td>QA Expected: [Metric] [Period]</td><td>QA Expected: Revenue 2023</td><td>QA Validation\Expected Values</td></tr>
+			        <tr><td>Actual value</td><td>QA Actual: [Metric] [Period]</td><td>QA Actual: Revenue YTD Jun 2023</td><td>QA Validation\Actual Values</td></tr>
+			        <tr><td>Pass/Fail flag</td><td>QA Pass: [Metric] [Period]</td><td>QA Pass: Gross Margin % 2023</td><td>QA Validation\Pass-Fail</td></tr>
+			        <tr><td>SWITCH measures</td><td>QA Matrix: [Role]</td><td>QA Matrix: Result</td><td>QA Validation\Matrix</td></tr>
+			        <tr><td>Summary</td><td>QA [Description]</td><td>QA Score % / QA Status Label</td><td>QA Validation\Summary</td></tr>
+			      </table>
+			      <div class=""label"">TE2 display folder syntax — use backslash for sub-folders</div>
+			      <div class=""code-block"">m.DisplayFolder = <span class=""st"">""QA Validation\\Expected Values""</span>;
+			m.DisplayFolder = <span class=""st"">""QA Validation\\Actual Values""</span>;
+			m.DisplayFolder = <span class=""st"">""QA Validation\\Pass-Fail""</span>;
+			m.DisplayFolder = <span class=""st"">""QA Validation\\Matrix""</span>;
+			m.DisplayFolder = <span class=""st"">""QA Validation\\Summary""</span>;</div>
+			      <div class=""note-box""><strong>Why this matters:</strong> the QA Validation folder stays collapsed by default in the field list. Report authors working on business visuals never see these measures unless they deliberately expand the folder.</div>
+			    </div>
+			 
+			  </main>
+			</div>
+			 
+			 
+			</body>
+			</html>"
+			```
+		lineageTag: 9e8bb121-d52c-4608-bfd9-0287091ac25f
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition QA_HTML = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WKkyML0pNU4qNBQA=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [html_key = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"html_key", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"html_key"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+

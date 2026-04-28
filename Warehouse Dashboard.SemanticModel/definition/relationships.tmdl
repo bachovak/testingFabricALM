@@ -1,0 +1,48 @@
+relationship AutoDetected_4f9b10d0-2f69-4708-81c2-675e00ad3424
+	fromColumn: Fact_Revenue.DateKey
+	toColumn: Dim_Date.DateKey
+
+relationship AutoDetected_e255a481-d21b-4608-8657-a5e676c5a611
+	fromColumn: Fact_Inventory.DateKey
+	toColumn: Dim_Date.DateKey
+
+relationship AutoDetected_61be9566-4a59-4a26-9590-b2c73a1dd2fe
+	fromColumn: Fact_Costs.DateKey
+	toColumn: Dim_Date.DateKey
+
+relationship AutoDetected_8c3de189-aaa8-4e8f-a9bb-0bb8c1723cff
+	fromColumn: Fact_Revenue.SiteKey
+	toColumn: Dim_Site.SiteKey
+
+relationship AutoDetected_dbd7b227-2f05-4832-b80e-8004d3fe0229
+	fromColumn: Fact_Inventory.SiteKey
+	toColumn: Dim_Site.SiteKey
+
+relationship AutoDetected_4a4b6072-af43-4d1b-91a8-98f1d2bfc44e
+	fromColumn: Fact_Costs.SiteKey
+	toColumn: Dim_Site.SiteKey
+
+relationship AutoDetected_1954fdd7-0b8b-40f9-9661-e78bf38d20b7
+	fromColumn: Fact_Revenue.ClientKey
+	toColumn: Dim_Client.ClientKey
+
+relationship AutoDetected_399c78c6-f823-4113-80aa-b97f55f7688c
+	fromColumn: Fact_Inventory.ClientKey
+	toColumn: Dim_Client.ClientKey
+
+relationship AutoDetected_347f1770-c94c-42e3-a030-47358ab92218
+	fromColumn: Fact_Revenue.CategoryKey
+	toColumn: Dim_ProductCategory.CategoryKey
+
+relationship AutoDetected_65300009-2575-40c7-b60c-dd702393e2db
+	fromColumn: Fact_Inventory.CategoryKey
+	toColumn: Dim_ProductCategory.CategoryKey
+
+relationship AutoDetected_e2bf4bbb-3317-4d66-9635-f849de0cdf3a
+	fromColumn: Fact_Revenue.ServiceKey
+	toColumn: Dim_ServiceType.ServiceKey
+
+relationship AutoDetected_14346903-7753-4500-8daf-8140a0658f8f
+	fromColumn: Fact_Costs.CostCatKey
+	toColumn: Dim_CostCategory.CostCatKey
+

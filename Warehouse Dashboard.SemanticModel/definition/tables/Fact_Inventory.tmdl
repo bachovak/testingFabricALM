@@ -1,0 +1,185 @@
+table Fact_Inventory
+	lineageTag: bd02fc34-4014-4585-b729-1c61493ba47d
+
+	column InventoryKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 2ea5c71e-eafb-4031-b2a5-a04b5326ba0d
+		summarizeBy: count
+		sourceColumn: InventoryKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 077cbbb6-edfd-4ab9-ac35-d46688ddb5e7
+		summarizeBy: none
+		sourceColumn: DateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ClientKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 69f5cc85-3e16-4560-9d1c-10087f18fee3
+		summarizeBy: none
+		sourceColumn: ClientKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column SiteKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 4654cce0-d7b1-4ddf-8fb4-cf8166d84476
+		summarizeBy: none
+		sourceColumn: SiteKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CategoryKey
+		dataType: int64
+		formatString: 0
+		lineageTag: ca3063fc-7487-49c7-a635-75e2a60e7241
+		summarizeBy: none
+		sourceColumn: CategoryKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column SKUCount
+		dataType: int64
+		formatString: 0
+		lineageTag: dac9584f-3f78-4db3-b34a-d88fe1fe0bd4
+		summarizeBy: sum
+		sourceColumn: SKUCount
+
+		annotation SummarizationSetBy = Automatic
+
+	column PalletsStored
+		dataType: int64
+		formatString: 0
+		lineageTag: e3ef4717-523e-4799-a001-339c2b0ec7a8
+		summarizeBy: sum
+		sourceColumn: PalletsStored
+
+		annotation SummarizationSetBy = Automatic
+
+	column SiteCapacity
+		dataType: int64
+		formatString: 0
+		lineageTag: d6e70855-c9d4-4ec9-a230-92ccf6ccf0fd
+		summarizeBy: sum
+		sourceColumn: SiteCapacity
+
+		annotation SummarizationSetBy = Automatic
+
+	column UtilisationPct
+		dataType: double
+		lineageTag: ae033a2b-992c-414a-8126-6f54be565057
+		summarizeBy: sum
+		sourceColumn: UtilisationPct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column InventoryValue
+		dataType: double
+		lineageTag: ffdaeb55-1029-485a-b9a1-4fe517592d0c
+		summarizeBy: sum
+		sourceColumn: InventoryValue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DaysOnHand
+		dataType: double
+		lineageTag: 6a4824ac-6014-4978-9284-a53bcde73af9
+		summarizeBy: sum
+		sourceColumn: DaysOnHand
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column StockOutEvents
+		dataType: int64
+		formatString: 0
+		lineageTag: 0836e706-db08-4518-8cae-c612810b90bd
+		summarizeBy: sum
+		sourceColumn: StockOutEvents
+
+		annotation SummarizationSetBy = Automatic
+
+	column UtilisationBand
+		dataType: string
+		lineageTag: 0dd9ad37-9ba8-4b09-88e1-5d8a49a470a2
+		summarizeBy: none
+		sourceColumn: UtilisationBand
+
+		annotation SummarizationSetBy = Automatic
+
+	column DOHStatus
+		dataType: string
+		lineageTag: 60a96c1e-9474-4f19-a5e0-04cd5accabd9
+		summarizeBy: none
+		sourceColumn: DOHStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column AvailableCapacity
+		dataType: int64
+		formatString: 0
+		lineageTag: dd46db9d-c286-429a-81aa-119384cb9855
+		summarizeBy: sum
+		sourceColumn: AvailableCapacity
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fact_Inventory = m
+		mode: import
+		source =
+				let
+				    Source         = LoadCSV("Fact_Inventory.csv"),
+				    Typed          = Table.TransformColumnTypes(Source, {
+				                         {"InventoryKey",    Int32.Type},
+				                         {"DateKey",         Int32.Type},
+				                         {"ClientKey",       Int8.Type},
+				                         {"SiteKey",         Int8.Type},
+				                         {"CategoryKey",     Int8.Type},
+				                         {"SKUCount",        Int32.Type},
+				                         {"PalletsStored",   Int32.Type},
+				                         {"SiteCapacity",    Int32.Type},
+				                         {"UtilisationPct",  type number},
+				                         {"InventoryValue",  type number},
+				                         {"DaysOnHand",      type number},
+				                         {"StockOutEvents",  Int32.Type}
+				                     }),
+				    // Utilisation band for colour-coded status
+				    AddUtilBand    = Table.AddColumn(Typed, "UtilisationBand",
+				                         each if [UtilisationPct] >= 90 then "Critical (>=90%)"
+				                              else if [UtilisationPct] >= 80 then "High (80-89%)"
+				                              else if [UtilisationPct] >= 65 then "Target (65-79%)"
+				                              else "Under-utilised (<65%)",
+				                         type text),
+				    // Days-on-hand status vs 14-day target
+				    AddDOHStatus   = Table.AddColumn(AddUtilBand, "DOHStatus",
+				                         each if [DaysOnHand] <= 14 then "On Target"
+				                              else if [DaysOnHand] <= 21 then "Slightly Over"
+				                              else if [DaysOnHand] <= 30 then "Overstocked"
+				                              else "Critical Overstock",
+				                         type text),
+				    // Available capacity in pallets
+				    AddAvailCap    = Table.AddColumn(AddDOHStatus, "AvailableCapacity",
+				                         each [SiteCapacity] - [PalletsStored],
+				                         Int32.Type)
+				in
+				    AddAvailCap
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+	annotation DiscourageImplicitMeasures = true
+

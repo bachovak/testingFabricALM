@@ -1,0 +1,70 @@
+table Fact_Costs
+	lineageTag: 71521eed-0e06-42fc-b511-b9be61fa2de6
+
+	column CostKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 1d47a634-00e2-4be8-9b37-e717ce823ef5
+		summarizeBy: count
+		sourceColumn: CostKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 840dd6dc-dafb-4b71-aa43-57b3cc81cf7d
+		summarizeBy: none
+		sourceColumn: DateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column SiteKey
+		dataType: int64
+		formatString: 0
+		lineageTag: e74d3423-f04e-434b-9ac5-0b2b0709522c
+		summarizeBy: none
+		sourceColumn: SiteKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CostCatKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 644cc5b9-1a3c-437e-b940-19a8b98a7369
+		summarizeBy: none
+		sourceColumn: CostCatKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CostAmount
+		dataType: double
+		lineageTag: ea13bc99-d536-4f9b-b2ad-b8752b108631
+		summarizeBy: sum
+		sourceColumn: CostAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Fact_Costs = m
+		mode: import
+		source =
+				let
+				    Source = LoadCSV("Fact_Costs.csv"),
+				    Typed  = Table.TransformColumnTypes(Source, {
+				                 {"CostKey",    Int32.Type},
+				                 {"DateKey",    Int32.Type},
+				                 {"SiteKey",    Int8.Type},
+				                 {"CostCatKey", Int8.Type},
+				                 {"CostAmount", type number}
+				             })
+				in
+				    Typed
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+	annotation DiscourageImplicitMeasures = true
+

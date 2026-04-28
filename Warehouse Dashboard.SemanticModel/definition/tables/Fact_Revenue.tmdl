@@ -1,0 +1,177 @@
+table Fact_Revenue
+	lineageTag: 78a19248-7175-4af6-81cf-596ea3020666
+
+	column RevenueKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 60ee49d4-132c-46f2-bb16-251d60ad7073
+		summarizeBy: count
+		sourceColumn: RevenueKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 962e1aeb-652c-4d90-9b91-6931562448fe
+		summarizeBy: none
+		sourceColumn: DateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ClientKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 010f6e05-aa20-4b0f-95b8-1a7f95c806d2
+		summarizeBy: none
+		sourceColumn: ClientKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column SiteKey
+		dataType: int64
+		formatString: 0
+		lineageTag: bed3ce44-f41f-467a-9f75-1227e96f33fc
+		summarizeBy: none
+		sourceColumn: SiteKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ServiceKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 1e46a898-9276-4e10-a31b-0538417e2e74
+		summarizeBy: none
+		sourceColumn: ServiceKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CategoryKey
+		dataType: int64
+		formatString: 0
+		lineageTag: ee43cc08-5918-4cc8-b14e-3893f2eebead
+		summarizeBy: none
+		sourceColumn: CategoryKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column PalletsMoved
+		dataType: int64
+		formatString: 0
+		lineageTag: 851b1c93-3114-45e4-8871-a19b0fdce733
+		summarizeBy: sum
+		sourceColumn: PalletsMoved
+
+		annotation SummarizationSetBy = Automatic
+
+	column RatePerPallet
+		dataType: double
+		lineageTag: 7dca7330-dba0-44cd-9a56-947e0fd5eb23
+		summarizeBy: sum
+		sourceColumn: RatePerPallet
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Revenue
+		dataType: double
+		lineageTag: 3270b598-8f1e-4ade-83f6-28bd8cbdb98f
+		summarizeBy: sum
+		sourceColumn: Revenue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Cost
+		dataType: double
+		lineageTag: 67007f43-4fd6-4fea-8d84-b4599792f410
+		summarizeBy: sum
+		sourceColumn: Cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MarginPct
+		dataType: double
+		lineageTag: 66ecac8c-9365-428d-ad97-8cc47466bceb
+		summarizeBy: sum
+		sourceColumn: MarginPct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column GrossProfit
+		dataType: double
+		lineageTag: e02efd21-c471-47d5-b1bf-9d08356df5f4
+		summarizeBy: sum
+		sourceColumn: GrossProfit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MarginBand
+		dataType: string
+		lineageTag: c3f8aba9-831b-4d24-81ca-3494977636e1
+		summarizeBy: none
+		sourceColumn: MarginBand
+
+		annotation SummarizationSetBy = Automatic
+
+	column MarginBandSort
+		dataType: int64
+		formatString: 0
+		lineageTag: f69daf35-2874-414f-a25c-d057cd5b7128
+		summarizeBy: sum
+		sourceColumn: MarginBandSort
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fact_Revenue = m
+		mode: import
+		source =
+				let
+				    Source        = LoadCSV("Fact_Revenue.csv"),
+				    Typed         = Table.TransformColumnTypes(Source, {
+				                        {"RevenueKey",    Int32.Type},
+				                        {"DateKey",       Int32.Type},
+				                        {"ClientKey",     Int8.Type},
+				                        {"SiteKey",       Int8.Type},
+				                        {"ServiceKey",    Int8.Type},
+				                        {"CategoryKey",   Int8.Type},
+				                        {"PalletsMoved",  Int32.Type},
+				                        {"RatePerPallet", type number},
+				                        {"Revenue",       type number},
+				                        {"Cost",          type number},
+				                        {"MarginPct",     type number}
+				                    }),
+				    // Gross profit per row — useful for visual-level aggregation
+				    AddGP         = Table.AddColumn(Typed, "GrossProfit",
+				                        each [Revenue] - [Cost],
+				                        type number),
+				    // Margin band for conditional formatting
+				    AddMarginBand = Table.AddColumn(AddGP, "MarginBand",
+				                        each if [MarginPct] >= 30 then "Strong (>=30%)"
+				                             else if [MarginPct] >= 20 then "Target (20-29%)"
+				                             else if [MarginPct] >= 10 then "Below Target (10-19%)"
+				                             else "Loss Risk (<10%)",
+				                        type text),
+				    AddMarginSort = Table.AddColumn(AddMarginBand, "MarginBandSort",
+				                        each if [MarginBand] = "Strong (>=30%)" then 1
+				                             else if [MarginBand] = "Target (20-29%)" then 2
+				                             else if [MarginBand] = "Below Target (10-19%)" then 3
+				                             else 4,
+				                        Int8.Type)
+				in
+				    AddMarginSort
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+	annotation DiscourageImplicitMeasures = true
+

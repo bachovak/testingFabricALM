@@ -1,0 +1,60 @@
+table Dim_Client
+	lineageTag: 46197692-2289-4f3a-83b8-80470680b1e4
+
+	column ClientKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 20c735d0-49fa-4c9f-9921-90286b528c41
+		summarizeBy: none
+		sourceColumn: ClientKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ClientName
+		dataType: string
+		lineageTag: a01e3cf1-7365-4647-be66-f704223a4bd2
+		summarizeBy: none
+		sourceColumn: ClientName
+
+		annotation SummarizationSetBy = Automatic
+
+	column PrimaryCategory
+		dataType: string
+		lineageTag: 0ef09263-7eca-4128-a0ad-111e7c42e8e3
+		summarizeBy: none
+		sourceColumn: PrimaryCategory
+
+		annotation SummarizationSetBy = Automatic
+
+	column CreditTier
+		dataType: string
+		lineageTag: 9d90f781-fa48-4d5d-b360-f5e3017eb5ae
+		summarizeBy: none
+		sourceColumn: CreditTier
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Client = m
+		mode: import
+		source =
+				let
+				    Source     = LoadCSV("Dim_Client.csv"),
+				    Typed      = Table.TransformColumnTypes(Source, {
+				                     {"ClientKey",       Int8.Type},
+				                     {"ClientName",      type text},
+				                     {"PrimaryCategory", type text},
+				                     {"CreditTier",      type text}
+				                 }),
+				    CleanText  = Table.TransformColumns(Typed, {
+				                     {"ClientName",      each Text.Trim(Text.Clean(_)), type text},
+				                     {"PrimaryCategory", each Text.Trim(Text.Clean(_)), type text}
+				                 })
+				in
+				    CleanText
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+	annotation DiscourageImplicitMeasures = true
+

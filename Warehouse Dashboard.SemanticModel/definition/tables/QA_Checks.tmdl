@@ -1,0 +1,41 @@
+table QA_Checks
+	lineageTag: 257f48b9-3287-4d07-af59-3bfd351a4ce5
+
+	column CheckID
+		dataType: int64
+		formatString: 0
+		lineageTag: e269432a-9766-408e-acc3-f7b4138029cb
+		summarizeBy: count
+		sourceColumn: CheckID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CheckName
+		dataType: string
+		lineageTag: 7709d9e9-aaad-40c6-9260-ee5aec344f05
+		summarizeBy: none
+		sourceColumn: CheckName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: 9e001cd0-163e-46af-b8e2-a4f7dd680ebe
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	partition QA_Checks = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("fc9LCsIwEAbgqwwBQaFCrfW1lBZfIBZfUEoXpcYaGpKSpIIX8AAe0ZOYFpUuosv55/thJopQD1loi6+YlRgc2+nrcVZSCiFOBIqtCDk68bhU5m2VzAWXEgLBz+SHcr9qnYiMMGiZ3UAn02sGB0UokYkivEGXTF+puLjVdPim/mZhBiOd7BRP8+6mVNJsxo3nw70PmJ1gVbIPriLvgtO84ISpujExNHa4+NPo2Y1KEEJbUxckJSkW8Lw/6mpHG707JpSc6rdRHL8A", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [CheckID = _t, CheckName = _t, Category = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"CheckID", Int64.Type}, {"CheckName", type text}, {"Category", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

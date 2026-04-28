@@ -1,0 +1,32 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-GB
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["parFolderPath","FolderPath","LoadCSV","Dim_Date","Dim_Site","Dim_Client","Dim_ProductCategory","Dim_ServiceType","Dim_CostCategory","Fact_Revenue","Fact_Inventory","Fact_Costs","QA_Checks","QA_HTML"]
+
+annotation __TEdtr = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table FolderPath
+ref table Dim_Date
+ref table Dim_Site
+ref table Dim_Client
+ref table Dim_ProductCategory
+ref table Dim_ServiceType
+ref table Dim_CostCategory
+ref table Fact_Revenue
+ref table Fact_Inventory
+ref table Fact_Costs
+ref table _Measures
+ref table QA_Checks
+ref table QA_HTML
+
+ref cultureInfo en-US
+

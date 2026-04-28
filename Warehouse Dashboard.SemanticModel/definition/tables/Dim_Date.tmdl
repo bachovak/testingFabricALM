@@ -1,0 +1,137 @@
+table Dim_Date
+	lineageTag: 1d834864-0cf3-4464-8ca3-bd8d2b6b4e2f
+	dataCategory: Time
+
+	column DateKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 71b8c2d8-f14e-4a6c-9965-b012a5147dd8
+		summarizeBy: none
+		sourceColumn: DateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: Long Date
+		lineageTag: cbc9454b-9173-4a2a-ad2c-6f2dfd4efdc5
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 9b75d96a-c3cc-4a46-9a31-499ac2d40273
+		summarizeBy: sum
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: 76500c5e-f9b9-4839-a7a2-2f6cc64c6dc7
+		summarizeBy: sum
+		sourceColumn: Quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		dataType: int64
+		formatString: 0
+		lineageTag: 9ccd969b-8787-48b4-935d-773b1e11ee56
+		summarizeBy: sum
+		sourceColumn: Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthName
+		dataType: string
+		lineageTag: 17d102f6-704e-4320-9e73-923ad522fdee
+		summarizeBy: none
+		sourceColumn: MonthName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Week
+		dataType: int64
+		formatString: 0
+		lineageTag: b105f093-f76b-4977-bd16-21368e1e0804
+		summarizeBy: sum
+		sourceColumn: Week
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsWorkday
+		dataType: int64
+		formatString: 0
+		lineageTag: 32b2c5ea-6fc1-4259-b862-7eb1866d0140
+		summarizeBy: sum
+		sourceColumn: IsWorkday
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearMonth
+		dataType: string
+		lineageTag: aa9cf5f3-3d91-408f-8121-97aca8403825
+		summarizeBy: none
+		sourceColumn: YearMonth
+
+		annotation SummarizationSetBy = Automatic
+
+	column QuarterLabel
+		dataType: string
+		lineageTag: a1c8ba52-7847-4a38-8bef-7342a5a398d8
+		summarizeBy: none
+		sourceColumn: QuarterLabel
+
+		annotation SummarizationSetBy = Automatic
+
+	column HalfYear
+		dataType: string
+		lineageTag: 06e1ef3f-ae6d-407a-9c4b-19dac6ab57d4
+		summarizeBy: none
+		sourceColumn: HalfYear
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Date = m
+		mode: import
+		source =
+				let
+				    Source     = LoadCSV("Dim_Date.csv"),
+				    Typed      = Table.TransformColumnTypes(Source, {
+				                     {"DateKey",    Int32.Type},
+				                     {"Date",       type date},
+				                     {"Year",       Int16.Type},
+				                     {"Quarter",    Int8.Type},
+				                     {"Month",      Int8.Type},
+				                     {"MonthName",  type text},
+				                     {"Week",       Int8.Type},
+				                     {"IsWorkday",  Int8.Type}
+				                 }),
+				    AddYM      = Table.AddColumn(Typed, "YearMonth",
+				                     each Text.PadStart(Text.From([Year]),4,"0") & "-" &
+				                          Text.PadStart(Text.From([Month]),2,"0"),
+				                     type text),
+				    AddQLabel  = Table.AddColumn(AddYM, "QuarterLabel",
+				                     each "Q" & Text.From([Quarter]) & " " & Text.From([Year]),
+				                     type text),
+				    AddHalf    = Table.AddColumn(AddQLabel, "HalfYear",
+				                     each if [Quarter] <= 2 then "H1 " & Text.From([Year])
+				                          else "H2 " & Text.From([Year]),
+				                     type text)
+				in
+				    AddHalf
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+	annotation DiscourageImplicitMeasures = true
+

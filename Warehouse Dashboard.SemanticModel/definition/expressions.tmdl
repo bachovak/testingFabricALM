@@ -1,0 +1,26 @@
+expression parFolderPath = "C:\Users\v-krb\OneDrive\Power BI portfolio\Warehouse dashboard\data\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 8e967b9a-f42a-417f-a1da-bb2ec20b2c78
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+
+expression LoadCSV =
+		let
+		    LoadCSV = (fileName as text) as table =>
+		        let
+		            Source   = Csv.Document(
+		                           File.Contents(FolderPath & fileName),
+		                           [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.None]
+		                       ),
+		            Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true])
+		        in
+		            Promoted
+		in
+		    LoadCSV
+	lineageTag: a3683c0e-0d92-4936-b9e4-a409c8e3709b
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Function
+
