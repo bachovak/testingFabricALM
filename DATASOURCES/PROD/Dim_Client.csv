@@ -1,0 +1,9 @@
+ClientKey,ClientName,PrimaryCategory,CreditTier
+1,Unilever,FMCG / Food,A
+2,Nestlé,FMCG / Food,A
+3,Bosch,Automotive,A
+4,Philips,Electronics,B
+5,Bayer,Pharma,A
+6,L'Oréal,FMCG / Food,B
+7,Continental AG,Automotive,B
+8,Siemens,Electronics,A

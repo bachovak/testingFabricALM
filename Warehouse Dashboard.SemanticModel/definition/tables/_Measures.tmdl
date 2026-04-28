@@ -516,6 +516,10 @@ table _Measures
 		displayFolder: QA Validation\Matrix
 		lineageTag: 33c2b167-e278-4685-b36f-e1a2985ef623
 
+	measure 'Test Measure' = 1
+		formatString: 0
+		lineageTag: e77d428d-2a2c-4945-985d-5200e8b8b2b1
+
 	column x
 		isHidden
 		formatString: 0
